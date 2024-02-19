@@ -6,6 +6,12 @@ Welcome to the wiki pages of the TauFW!
 The TauFW is a framework developed for analysis of nanoAOD at CMS.
 The original purpose was to have a common framework for the TauPOG measurements in CMS that can run on common nanoAOD samples, and keep track of the scripts in this repository.
 
+# How do I install the TauFW ?
+Please see [the Installation page](../Installation)
+
+# Where do I get started ?
+Please try out our tutorial on lxplus: [Quick start with TauFW](../Quick-start-with-TauFW)
+
 # What does the TauFW provide?
 Three main packages are
 1. [`PicoProducer`](../tree/master/PicoProducer): Tools to process nanoAOD and make custom analysis ntuples.
@@ -32,6 +38,3 @@ Three main packages are
 
 #### Fitter:
 * CMS Higgs combine tool
-
-# Where do I get started ?
-Please try out our tutorial on lxplus: [Quick start with TauFW](../Quick-start-with-TauFW)
