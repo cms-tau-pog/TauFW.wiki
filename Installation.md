@@ -1,6 +1,4 @@
-# Installation
-
-## CMSSW environment
+# CMSSW environment
 First, setup a CMSSW release. For example,
 <table>
 <tr>
@@ -37,7 +35,7 @@ but if you like to use `combine` in the same repository, it is better to use at 
 [recommended release for the latest Combine version](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
 see below.
 
-## TauFW
+# TauFW
 To install `TauFW`:
 ```
 cd $CMSSW_BASE/src/
@@ -51,7 +49,7 @@ cd $CMSSW/src
 cmsenv
 ```
 
-## PicoProducer
+# PicoProducer
 If you want to process nanoAOD using `PicoProducer`, install [`NanoAODTools`](https://github.com/cms-nanoAOD/nanoAOD-tools):
 ```
 cd $CMSSW_BASE/src/
@@ -72,7 +70,7 @@ rm -rf HTT
 git clone https://github.com/CMS-HTT/LeptonEfficiencies HTT
 ```
 
-## Combine
+# Combine
 If you want to use the `combine` tools in `Fitter`, install combine following the
 [latest instructions](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
 for example
@@ -92,7 +90,7 @@ scramv1 b clean; scramv1 b
 git checkout v2.0.0 # for CMSSW_11_X only
 ```
 
-## TauPOG corrections
+# TauPOG corrections
 For TauPOG-internal work: To create JSON files with TauPOG corrections for
 [`correctionlib`](https://github.com/cms-nanoAOD/correctionlib),
 please follow the instructions
