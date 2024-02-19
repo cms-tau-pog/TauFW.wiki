@@ -1,12 +1,5 @@
 # Installation
 
-## Table of Contents  
-* [CMSSW environment](#CMSSW-environment)<br>
-* [TauFW](#TauFW-1)<br>
-* [PicoProducer](#PicoProducer)<br>
-* [Combine](#Combine)<br>
-* [TauPOG corrections](#TauPOG-corrections)<br>
-
 ## CMSSW environment
 First, setup a CMSSW release. For example,
 <table>
