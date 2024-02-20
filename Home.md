@@ -9,8 +9,8 @@ The original purpose was to have a common framework for the TauPOG measurements 
 # How do I install the TauFW ?
 Please see [the Installation page](Installation).
 
-# Where do I get started ?
-Please try out our tutorial on lxplus: [Quick start with TauFW](Quick-start-with-TauFW)
+# Where do I start?
+Please have a look at our tutorial on lxplus: [Quick start with TauFW](Quick-start-with-TauFW)
 
 # What does the TauFW provide?
 Three main packages are
