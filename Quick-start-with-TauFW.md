@@ -1,7 +1,8 @@
 This section is intended to provide quick instructions to perform a full Tau ID SF measurement, although simplified. 
 <br /> The main goal is to introduce faster newcomers to the different steps of the analysis and to the structure of TauFW itself.
 <br /> The tutorial scripts can also serve as a test to run every time there are fundamental changes to the framework.
-At the moment, the full analysis che be run both on UL2018 and 2022postEE sameples.
+At the moment, the full analysis che be run both on UL2018 and 2022postEE samples.
+N.B. For troubleshooting always refer to the more detailed sections `PicoProducer`, `Plotter`, `Fitter`.
 
 
 # Installation
@@ -36,11 +37,19 @@ Go to `TauFW/PicoProducer`.
 
 ```
 pico.py set era 2018UL tutorial/samples_UL2018.py
-pico.py set channel mutau tutorial.ModuleMuTau jec=False
+pico.py set channel mutau 'tutorial.ModuleMuTau jec=False'
 ```
 
-
-
+Now you can check that everything works fine running the analysis module on few events of e.g. DY
+```
+pico.py run -y 2018UL -c mutau -s DY -m 10000
+```
+If everything worked out correctly you should find a root file named `DY ` in `TauFW/PicoProducer/output/`.
+Once you checked there are no issues, you can submit the whole batch. 
+```
+pico.py submit -y 2018UL -c mutau
+```
+The configuration scripts of the available batch systems are in `TauFW/PicoProducer/python/batch/`.
 
 # Run Plotter
 
