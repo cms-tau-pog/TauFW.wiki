@@ -4,15 +4,27 @@ This section is intended to provide quick instructions to perform a full Tau ID 
 
 
 # Installation
-This tutorial assumes you are logged in lxplus7, but works fine also if using other machines running CentOS7. 
+This tutorial assumes you are logged in lxplus7, but works fine also if you are using other machines running CentOS7. 
 
-First setup CMS release 
+First setup CMS release, then install TauFW, NanoAODTools and Combine
+
 ```bash
 export CMSSW=CMSSW_12_4_8
 export SCRAM_ARCH=slc7_amd64_gcc10
 cmsrel $CMSSW
 cd $CMSSW/src
 cmsenv
+git clone https://github.com/cms-tau-pog/TauFW TauFW
+git clone https://github.com/cms-nanoAOD/nanoAOD-tools.git PhysicsTools/NanoAODTools
+scram b -j4
+git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
+cd HiggsAnalysis/CombinedLimit
+git fetch origin
+git checkout v9.1.0
+cd $CMSSW/src
+git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
+git checkout v2.0.0
+scramv1 b clean; scramv1 b
 ```
 
 # Set up configuration file
