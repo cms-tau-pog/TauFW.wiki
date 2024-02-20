@@ -73,8 +73,8 @@ The configurable variables include:
 * `ncores`: Number of cores for counting events & validating of files in parallel.
 
 Defaults are given in [`config/config.json`](config/config.json).
-Note the directories can contain variables with `$` like
-`$ERA`, `$CHANNEL`, `$CHANNEL`, `$TAG`, `$SAMPLE`, `$GROUP` and `$DAS`
+Note the directories can contain variables starting with `$` like
+`$ERA`, `$CHANNEL`, `$TAG`, `$SAMPLE`, `$GROUP` and `$DAS`
 to create a custom hierarchy and format.
 
 The output directories `nanodir` and `picodir` can be special storage systems (e.g. on EOS, T2, T3, ...).
