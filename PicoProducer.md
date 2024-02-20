@@ -1,14 +1,14 @@
 This package runs the [post-processors](https://github.com/cms-nanoAOD/nanoAOD-tools) on nanoAOD.
 There are two modes:
 1. **Skimming**: Skim nanoAOD by removing [unneeded branches](https://github.com/cms-tau-pog/TauFW/blob/master/PicoProducer/python/processors/keep_and_drop_skim.txt),
-                 bad data events (using [data certification JSONs](data/json)),
+                 bad data events (using [data certification JSONs](../blob/master/PicoProducer/data/json)),
                  add things like JetMET corrections. Output still has a nanoAOD format.
                  This step is optional, but allows you to run your analysis faster as it is saved locally.
 2. **Analysis**: Analyze nanoAOD events by pre-selecting events and objects and constructing new variables.
-                 The main analysis code is found in [`python/analysis/`](python/analysis).
+                 The main analysis code is found in [`python/analysis/`](../blob/master/PicoProducer/python/analysis).
                  The output is a custom tree format we will refer to as _pico_.
 
-A central script called [`pico.py`](../blob/master/scripts/pico.py) allows you to run both modes of nanoAOD processing,
+A central script called [`pico.py`](../blob/master/PicoProducer/scripts/pico.py) allows you to run both modes of nanoAOD processing,
 either locally or on a batch system.
 You can link several skimming or analysis modules to so-called _channels_.
 
