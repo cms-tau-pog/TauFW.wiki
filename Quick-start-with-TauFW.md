@@ -1,6 +1,7 @@
 This section is intended to provide quick instructions to perform a full Tau ID SF measurement, although simplified. 
 <br /> The main goal is to introduce faster newcomers to the different steps of the analysis and to the structure of TauFW itself.
 <br /> The tutorial scripts can also serve as a test to run every time there are fundamental changes to the framework.
+At the moment, the full analysis che be run both on UL2018 and 2022postEE sameples.
 
 
 # Installation
@@ -29,10 +30,16 @@ cd $CMSSW/src
 scramv1 b clean; scramv1 b
 ```
 
-# Set up configuration file
-
-
 # Run PicoProducer 
+Go to `TauFW/PicoProducer`.
+<br /> The first step is to setup the configuration file `TauFW/PicoProducer/config/config.json`. 
+
+```
+pico.py set era 2018UL tutorial/samples_UL2018.py
+pico.py set channel mutau tutorial.ModuleMuTau jec=False
+```
+
+
 
 
 # Run Plotter
