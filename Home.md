@@ -28,7 +28,7 @@ Three main packages are
 # What are the TauFW's dependencies ?
 
 **PicoProducer**:
-* `nanoAOD-tools` are used by default for simple processing of nanoAOD (although the batch tools should be compatible with other frameworks like coffea).
+* [`nanoAOD-tools`](https://github.com/cms-nanoAOD/nanoAOD-tools) is used by default for simple processing of nanoAOD. However, the TauFW tools should be able to run other nanoAOD processors like coffee.
 * `TauIDSFs` for using corrections by the TauPOG.
 * [under development] [`correctionlib`](https://github.com/cms-nanoAOD/correctionlib) to read JSON files (to replace `TauIDSFs`)
 
@@ -37,5 +37,5 @@ Three main packages are
 * [under development] ROOT v6.14 or newer for using `RDataFrame` to process custom ntuples.
 
 **Fitter**:
-* (CMS Higgs combine tool)[]
-* (CombineHarvester)[https://github.com/cms-analysis/CombineHarvester)
+* CMS's [Combine tool](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/)
+* [CombineHarvester](https://github.com/cms-analysis/CombineHarvester)
