@@ -62,6 +62,13 @@ pico.py submit -y 2018UL -c mutau
 The configuration scripts for the available batch systems are in `TauFW/PicoProducer/python/batch/`.
 <br /> The job output will be in `TauFW/PicoProducer/output/2018UL/mutau/`.
 
+<br /> You might have noticed that for each sample there are multiple root files that need now to be merged with `hadd`. Run
+
+```
+pico.py hadd -y 2018UL -c mutau
+```
+The final output will be in `TauFW/PicoProducer/analysis/2018UL/mutau/` and will be used by the Plotter.
+
 # Run Plotter
 
 
