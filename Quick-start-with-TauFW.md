@@ -25,8 +25,6 @@ git fetch origin
 git checkout v9.1.0
 cd $CMSSW/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
-cd CombineHarvester
-git checkout v2.0.0
 cd $CMSSW/src
 scramv1 b clean; scramv1 b
 ```
