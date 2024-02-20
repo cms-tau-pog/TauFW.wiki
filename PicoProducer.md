@@ -12,7 +12,7 @@ A central script called [`pico.py`](../blob/master/PicoProducer/scripts/pico.py)
 either locally or on a batch system.
 You can link several skimming or analysis modules to so-called _channels_.
 
-<img src="../blob/master/docs/PicoProducer_workflow.png" alt="TauFW PicoProducer workflow" max-width="800"/>
+<img src="../blob/master/docs/PicoProducer_workflow.png?raw=true" alt="TauFW PicoProducer workflow" max-width="800"/>
 
 
 # Installation
