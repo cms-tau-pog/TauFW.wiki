@@ -30,11 +30,12 @@ Three main packages are
 **PicoProducer**:
 * `nanoAOD-tools` are used by default for simple processing of nanoAOD (although the batch tools should be compatible with other frameworks like coffea).
 * `TauIDSFs` for using corrections by the TauPOG.
-* [under development] `correctionlib` (to replace `TauIDSFs`)
+* [under development] [`correctionlib`](https://github.com/cms-nanoAOD/correctionlib) to read JSON files (to replace `TauIDSFs`)
 
 **Plotter**:
 * ROOT for general plotting scripts
 * [under development] ROOT v6.14 or newer for using `RDataFrame` to process custom ntuples.
 
 **Fitter**:
-* CMS Higgs combine tool
+* (CMS Higgs combine tool)[]
+* (CombineHarvester)[https://github.com/cms-analysis/CombineHarvester)
