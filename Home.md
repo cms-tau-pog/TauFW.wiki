@@ -2,7 +2,7 @@
 
 Welcome to the wiki pages of the TauFW!
 
-# What is the TauFW?
+# What is the TauFW ?
 The TauFW is a framework developed for analysis of nanoAOD at CMS.
 The original purpose was to have a common framework for the TauPOG measurements in CMS that can run on common nanoAOD samples, and keep track of the scripts in this repository.
 
@@ -12,20 +12,20 @@ Please see [the Installation page](Installation).
 # Where do I start?
 Please have a look at our tutorial on lxplus: [Quick start with TauFW](Quick-start-with-TauFW)
 
-# What does the TauFW provide?
+# What does the TauFW offer ?
 Three main packages are
 1. [`PicoProducer`](../tree/master/PicoProducer): Tools to process nanoAOD and make custom analysis ntuples.
    * Tools & examples to run analysis code for given lists of nanoAOD samples.
    * Tools to read & apply corrections in analyses (in particular for tau analysis at CMS).
-   * Tools to submit jobs to various batch systems.
-   * Tools to access various storage elements.
+   * Tools to submit jobs to various batch systems. You can add your custom batch system as a module. 
+   * Tools to access various storage elements. You can add your custom storage system as a module.
 2. [`Plotter`](../tree/master/Plotter): Tools for further analysis, auxiliary measurements, validation and plotting.
    * Tools to plot histograms in CMS style.
    * Tools to handle analysis ntuples.
 3. [`Fitter`](../tree/master/Fitter): Tools for measurements and fits in combine.
    * [Under development.]
 
-# What are the TauFW's dependencies?
+# What are the TauFW's dependencies ?
 
 **PicoProducer**:
 * `nanoAOD-tools` are used by default for simple processing of nanoAOD (although the batch tools should be compatible with other frameworks like coffea).
