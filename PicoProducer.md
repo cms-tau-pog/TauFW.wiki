@@ -8,7 +8,7 @@ There are two modes:
                  The main analysis code is found in [`python/analysis/`](python/analysis).
                  The output is a custom tree format we will refer to as _pico_.
 
-A central script called [`pico.py`](scripts/pico.py) allows you to run both modes of nanoAOD processing,
+A central script called [`pico.py`](../blob/master/scripts/pico.py) allows you to run both modes of nanoAOD processing,
 either locally or on a batch system.
 You can link several skimming or analysis modules to so-called _channels_.
 
@@ -18,7 +18,7 @@ You can link several skimming or analysis modules to so-called _channels_.
 # Installation
 
 You need to have CMSSW and [`NanoAODTools`](https://github.com/cms-nanoAOD/nanoAOD-tools) installed,
-see the [README in the parent directory](../../../#taufw). Test the installation with
+see the [README in the parent directory](Installation). Test the installation with
 ```
 pico.py --help
 ```
@@ -484,9 +484,9 @@ It really depends how you like to do your analysis.
 
 ### How do I plot my analysis output ?
 
-See the instructions in the [`Plotter` package](../Plotter).
-To interface with your analysis tuples, use the [`Plotter.sample.Sample` class](../Plotter/python/sample/Sample.py).
-For a full example, hone into [these instructions](../Plotter#Plotting-script).
+See the instructions in the [`Plotter` package](../blob/master/Plotter).
+To interface with your analysis tuples, use the [`Plotter.sample.Sample` class](../blob/master/Plotter/python/sample/Sample.py).
+For a full example, hone into [these instructions](../blob/master/Plotter#Plotting-script).
 
 
 ### Why do I get a `ImportError: No module named TauPOG.TauIDSFs.TauIDSFTool` error message ?
