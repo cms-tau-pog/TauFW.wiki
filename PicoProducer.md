@@ -12,7 +12,7 @@ A central script called [`pico.py`](../blob/master/PicoProducer/scripts/pico.py)
 either locally or on a batch system.
 You can link several skimming or analysis modules to so-called _channels_.
 
-<img src="../blob/master/PicoProducer/docs/PicoProducer_workflow.png" alt="TauFW PicoProducer workflow" max-width="800"/>
+<img src="../blob/master/docs/PicoProducer_workflow.png" alt="TauFW PicoProducer workflow" max-width="800"/>
 
 
 # Installation
@@ -25,7 +25,6 @@ pico.py --help
 If CMSSW is compiled correctly with `scram b`, then the `pico.py` script should have been
 automatically copied from `scripts/` to `$CMSSW_BASE/bin/$SCRAM_ARCH`,
 and should be available as a command via `$PATH`.
-To run with `python2`, please use `pico2.py` instead.
 
 If you need to access DAS for getting file lists of nanoAOD samples,
 make sure you have a GRID certificate installed, and a VOMS proxy setup
