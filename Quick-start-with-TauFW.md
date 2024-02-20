@@ -11,6 +11,7 @@ This section is intended to provide quick instructions to perform a full Tau ID 
 # Run PicoProducer 
 
 
-# RunPlotter
+# Run Plotter
 
- 
+
+# Run Fitter
