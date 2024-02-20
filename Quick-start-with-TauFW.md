@@ -3,14 +3,14 @@ This section is intended to provide quick instructions to perform a full Tau ID 
 <br /> The tutorial scripts can also serve as a test to run every time there are fundamental changes to the framework.
 
 
-#Installation
+# Installation
 
-#Set up configuration file
-
-
-#Run PicoProducer 
+# Set up configuration file
 
 
-#RunPlotter
+# Run PicoProducer 
+
+
+# RunPlotter
 
  
