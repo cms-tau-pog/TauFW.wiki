@@ -164,7 +164,7 @@ norm = lumi*xsec*1000/sumw
 ```
 if the total sum of weights, `sumw`, of all MC samples is given, otherwise the total number of MC events `nevts` is used.
 The total number of events and total sum of weights will automatically be taken from the
-[`'cutflow'` histogram](../PicoProducer/python/analysis/#Cutflow) if it exists,
+[`'cutflow'` histogram](PicoProducer-analysis#Cutflow) if it exists,
 otherwise, the user should pass it directly with `nevts` or `sumw`:
 ```
 sample = Sample("TT,"t#bar{t}","TT_mutau.root",831.76,nevts=76915549,lumi=59.7)
@@ -269,7 +269,7 @@ Here, `expsamples` is a list of python tuples:
   ( GROUP, SAMPLE, TITLE, XSEC )
 ```
 To pass special options via keywords, use an extra dictionary.
-Here, group name `GROUP` and sample name `SAMPLE` correspond to what was used during [`pico` production](../PicoProducer#Samples).
+Here, group name `GROUP` and sample name `SAMPLE` correspond to what was used during [`pico` production](PicoProducer#Samples).
 Data is a single tuple:
 ```
   ( GROUP, SAMPLE, TITLE )
@@ -283,7 +283,7 @@ By default, `getsampleset` will automatically assume the samples can be found vi
 ```
 "$PICODIR/$SAMPLE_$CHANNEL.root"
 ```
-where `PICODIR` will be retrieved from the [`PicoProducer` config file](../PicoProducer#Configuration).
+where `PICODIR` will be retrieved from the [`PicoProducer` config file](PicoProducer#Configuration).
 You can instead specify to `getsampleset` the file name pattern with the keyword `file`.
 With the keyword option `url` you can pass a `XRootD` url that will be prepended to this pattern.
 
