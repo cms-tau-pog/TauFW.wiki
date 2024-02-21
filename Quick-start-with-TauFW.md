@@ -60,6 +60,13 @@ pico.py submit -y 2018UL -c mutau
 The configuration scripts for the available batch systems are in `TauFW/PicoProducer/python/batch/`.
 <br /> The job output will be in `TauFW/PicoProducer/output/2018UL/mutau/`.
 
+Suggestion: to make things faster you can save file info in a txt doing
+
+```
+pico.py write -y 2018UL --nevts
+```
+and then give it as input in  `tutorial/samples_UL2018.py`.
+
 <br /> You might have noticed that for each sample there are multiple root files that need now to be merged with `hadd`. Run
 
 ```
@@ -68,6 +75,29 @@ pico.py hadd -y 2018UL -c mutau
 The final output will be in `TauFW/PicoProducer/analysis/2018UL/mutau/` and will be used by the Plotter.
 
 # Run Plotter
+Now you are ready to plot relevant event variables to check e.g. Data-MonteCarlo agreement.
+
+```
+cd $CMSSW_BASE/src/TauFW/Plotter/tutorial
+python3 plot.py -y 2018UL -c mutau
+```
+The three ingredients of this step are:
+- `plot.py` which defines the histograms to plot 
+- `config/samples.py` that contains a list of the processes to include in the plots together with relevant information (cross-sections, initial number of events if needed, weights etc...)
+- `config/setup_mutau.yml` that defines the selections
+
+You can run the plotter for all the selections defined in the setup or a subset of them or just the baseline doing like
+
+```
+python3 plot.py -y 2018UL -c mutau -S baseline
+```
+In a similar way, you can decide to plot only some of the variables defined, doing 
+
+```
+python3 plot.py -y 2018 -c mutau -V m_vis
+```
+The plots will be available in the `plots/` folder.
+ 
 
 
 # Run Fitter
