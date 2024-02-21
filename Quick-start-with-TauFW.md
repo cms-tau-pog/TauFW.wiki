@@ -88,12 +88,12 @@ The `tutorial` folder contains:
     - `samples.py` that contains a list of the processes to include in the plots together with relevant information (cross-sections, initial number of events if needed, weights etc...)
     - `setup_mutau.yml` that defines the selections
 
-You can run the plotter for all the selections defined in the setup or a subset of them or just the baseline doing like
+You can run the plotter for all the selections defined in the setup or a subset of them or just the baseline doing like:
 
 ```
 python3 plot.py -y 2018UL -c mutau -S baseline
 ```
-In a similar way, you can decide to plot only some of the variables defined, doing 
+In a similar way, you can decide to plot only some of the defined variables doing: 
 
 ```
 python3 plot.py -y 2018UL -c mutau -V m_vis
