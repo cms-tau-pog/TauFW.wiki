@@ -1,6 +1,6 @@
 This package provides tools to run post-processors on nanoAOD files.
 There are two modes:
-1. **Skimming**: Skim nanoAOD by removing [unneeded branches](../blob/master/PicoProducer/python/processors/keep_and_drop_skim.txt),
+1. **Skimming**: Skim nanoAOD by removing unneeded branches,
                  bad data events (using [data certification JSONs](../blob/master/PicoProducer/data/json)),
                  add things like JetMET corrections. Output still has a nanoAOD format.
                  This step is optional, but allows you to run your analysis faster as it is saved locally.
@@ -45,7 +45,7 @@ Or whatever the equivalent is in other shells (`setenv`, ...).
 
 # Configuration
 
-The user configuration is saved in [`config/config.json`](../blob/master/PicoProducer/config/config.json). Check the contents with `cat`, or use
+The user configuration is saved in [`config/config.json`](../blob/master/PicoProducer/config). Check the contents with `cat`, or use
 ```
 pico.py list
 ```
@@ -66,7 +66,7 @@ The configurable variables include:
 * `picodir`: Directory to store the `hadd`'ed pico file from analysis job output.
 * `nfilesperjob`: Default number of files per job. This can be overridden per sample (see below).
 * `maxevtsperjob`: Default limit on events processed per job. This is overrides `nfilesperjob` and can be set per sample (see below).
-* `queue`: batch system queue ("job flavor" for HTCondor, "partition" for SLURM). For default setting look in the [`.sub` files](../blob/master/PicoProducer/python/batch).
+* `queue`: batch system queue ("job flavor" for HTCondor, "partition" for SLURM). For default setting look at the corresponding `.sub` or `.sh` batch configuration files in [`PicoProducer/python/batch`](../blob/master/PicoProducer/python/batch).
 * `filelistdir`: Directory to save list of nanoAOD files to run on (e.g. `samples/files/$ERA/$SAMPLE.txt`).
 * `maxopenfiles`: Maximum number of open files during hadd step.
 * `ncores`: Number of cores for counting events & validating of files in parallel.
@@ -79,11 +79,10 @@ to create a custom hierarchy and format.
 The output directories `nanodir` and `picodir` can be special storage systems (e.g. on EOS, T2, T3, ...).
 If they need special commands for accessing and writing, please see the [instructions below](#Storage-system).
 
-Besides these variables, there are also dictionaries to link a channel short name to a skimming or analysis code,
-or an era (year) to a list of samples.
+Besides these variables, there are also the `channels` and `eras` dictionaries to link a channel short name to a skimming or analysis code, or an era (year) to a list of samples. This will be explained below.
 
 ## Skimming
-The "skimming step" is optional. The input and output are both nanoAOD.
+The "skimming step" is optional. The input and output of skimming are both the nanoAOD format.
 You can use it for several things:
 * Remove unneeded branches via [keep 'n drop files](../blob/master/PicoProducer/python/processors/keep_and_drop_skim.txt).
 * Remove bad data events using [data certification JSONs](../blob/master/PicoProducer/data/json).
@@ -113,10 +112,10 @@ pico.py channel skimmutau 'skimjob.py --jec-sys --preselect "HLT_IsoMu27 && Muon
 ## Analysis
 This framework allows to implement many analysis modules called "channels"
 (e.g. different final states like mutau or etau).
-All analysis code should be saved in [`python/analysis/`](../blob/master/PicoProducer/python/analysis) or a [subdirectory](../blob/master/PicoProducer/python/analysis#hierarchy).
+All analysis code should be saved in [`python/analysis/`](../blob/master/PicoProducer/python/analysis) any subdirectory in that path.
 A simple example of an analysis is given in [`ModuleMuTauSimple.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTauSimple.py),
-a more full example in [`ModuleMuTau.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py) 
-with more detailed instructions are in [`python/analysis/README.md`](../blob/master/PicoProducer/python/analysis).
+a more full example in [`ModuleMuTau.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py).
+Detailed instructions can be found in the [PicoProducer analysis wiki page](PicoProducer-analysis).
 The `pico.py` script runs all analysis modules with the post-processor [`picojob.py`](../blob/master/PicoProducer/python/processors/picojob.py).
 
 You can link any analysis module to a custom channel short name (e.g. `mutau`):
