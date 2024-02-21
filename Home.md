@@ -14,15 +14,19 @@ Please have a look at our tutorial on lxplus: [Quick start with TauFW](Quick-sta
 
 # What does the TauFW offer ?
 Three main packages are
-1. [`PicoProducer`](../tree/master/PicoProducer): Tools to process nanoAOD and make custom analysis ntuples.
-   * Tools & examples to run analysis code for given lists of nanoAOD samples.
+1. [`PicoProducer`](../tree/master/PicoProducer):
+   * Tools to run analysis code on nanoAOD for given lists of nanoAOD files.
+   * Examples of ditau analysis code.
    * Tools to read & apply corrections in analyses (in particular for tau analysis at CMS).
+   * Tools to keep track of nanoAOD samples stored on the GRID or other storage elements.
    * Tools to submit jobs to various batch systems. You can add your custom batch system as a module. 
    * Tools to access various storage elements. You can add your custom storage system as a module.
-2. [`Plotter`](../tree/master/Plotter): Tools for further analysis, auxiliary measurements, validation and plotting.
-   * Tools to plot histograms in CMS style.
-   * Tools to handle analysis ntuples.
-3. [`Fitter`](../tree/master/Fitter): Tools for measurements and fits in combine.
+2. [`Plotter`](../tree/master/Plotter):
+   * Tools to plot histograms and data/MC comparisons in CMS style.
+   * Tools to handle sets of samples and produces histograms (`TH1`) from analysis ntuples (`TTree`).
+   * Tools for further analysis, auxiliary measurements, validation...
+3. [`Fitter`](../tree/master/Fitter):
+   * Tools for measurements and fits in combine.
    * [Under development.]
 
 # What are the TauFW's dependencies ?
