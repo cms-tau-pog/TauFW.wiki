@@ -1,4 +1,4 @@
-The modules under `` are used to process nanoAOD for analysis. Analysis modules
+The modules under `TauFW/PicoProducer/python/analysis` are used to process nanoAOD for analysis. Analysis modules
 1. **pre-select** events, e.g. those passing some trigger and containing a muon-tau pair;
 2. **reconstruct** variables like invariant mass;
 3. **apply corrections**, like energy scale, SFs, weights, etc;
@@ -17,7 +17,7 @@ and then run it with e.g.
 ```
 pico.py run -c mutau -y 2016
 ```
-For more detailed instructions on `pico.py`, see the [README in the grandparent folder](../../#picoproducer).
+For more detailed instructions how to run the analysis code with `pico.py`, see the [PicoProducer wiki page](PicoProducer).
 
 ## Hierarchy
 To run analysis modules with `pico.py`, the modules should always by in this directory (`python/analysis/`),
