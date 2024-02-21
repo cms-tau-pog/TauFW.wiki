@@ -307,7 +307,7 @@ sampleset.printtable()
 The luminosity-cross section normalization is given by the `norm` column, which is [described above](#Sample).
 
 A full example is given in [`test/plotPico.py`](../blob/master/Plotter/test/plotPico.py).
-This script assumes a complete list of 2016 `pico` ntuples in the [`mutau` channel](../PicoProducer/python/analysis/ModuleMuTau.py).
+This script assumes a complete list of 2016 `pico` ntuples in the [`mutau` channel](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py).
 
 ## Joining samples
 Sometimes you want to group samples into one bigger merged sample,
@@ -385,7 +385,7 @@ sampleset.printtable()
 >>> └─ TT                      ttbar                         831.76   76915549.0   76914152.00     0.388  ttptweight
 ```
 This is the output of the full example given in [`test/plotPico.py`](../blob/master/Plotter/test/plotPico.py).
-This script assumes a complete list of 2016 `pico` ntuples in the [`mutau` channel](../PicoProducer/python/analysis/ModuleMuTau.py).
+This script assumes a complete list of 2016 `pico` ntuples in the [`mutau` channel](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py).
 
 ## Splitting samples
 Like described [above](#Sample), you can split samples via `SampleSet`:
