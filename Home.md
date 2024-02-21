@@ -32,7 +32,7 @@ Three main packages are
 # What are the TauFW's dependencies ?
 
 **PicoProducer**:
-* [`nanoAOD-tools`](https://github.com/cms-nanoAOD/nanoAOD-tools) is used by default for simple processing of nanoAOD. However, the TauFW tools should be able to run other nanoAOD processors like coffee.
+* [`nanoAOD-tools`](https://github.com/cms-nanoAOD/nanoAOD-tools) is used by default for simple processing of nanoAOD. However, the TauFW tools should be able to run other nanoAOD processors like coffea.
 * [`TauIDSFs`](https://github.com/cms-tau-pog/TauIDSFs) for using corrections by the TauPOG.
 * [under development] [`correctionlib`](https://github.com/cms-nanoAOD/correctionlib) to read JSON files (to replace `TauIDSFs`)
 
