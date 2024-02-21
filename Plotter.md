@@ -269,7 +269,7 @@ Here, `expsamples` is a list of python tuples:
   ( GROUP, SAMPLE, TITLE, XSEC )
 ```
 To pass special options via keywords, use an extra dictionary.
-Here, group name `GROUP` and sample name `SAMPLE` correspond to what was used during [`pico` production](PicoProducer#Samples).
+Here, group name `GROUP` and sample name `SAMPLE` correspond to what was used during [`pico` production](PicoProducer#Sample-Lists).
 Data is a single tuple:
 ```
   ( GROUP, SAMPLE, TITLE )
