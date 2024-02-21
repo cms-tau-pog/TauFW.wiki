@@ -1,12 +1,12 @@
-This section is intended to provide quick instructions to perform a full Tau ID SF measurement, although simplified. 
-<br /> The main goal is to introduce faster newcomers to the different steps of the analysis and to the structure of TauFW itself.
-<br /> The tutorial scripts can also serve as a test to run every time there are fundamental changes to the framework.
-At the moment, the full analysis che be run both on UL2018 and 2022postEE samples.
+This section is intended to provide quick although simplified instructions to perform a full Tau ID SF measurement. 
+<br /> The main goal is to introduce newcomers faster to the different steps of the analysis and to the structure of TauFW itself.
+<br /> The tutorial scripts can also serve as a test to run everytime there are fundamental changes to the framework.
+<br /> At the moment, the full analysis che be run both on UL2018 and 2022postEE samples.
 <br />  N.B. For troubleshooting always refer to the more detailed sections `PicoProducer`, `Plotter`, `Fitter`.
 
 
 # Installation
-This tutorial assumes you are logged in lxplus7, but works fine also if you are using other machines running CentOS7. 
+This tutorial assumes you are logged into lxplus7, but works fine also if you are using other machines running CentOS7. 
 
 First setup CMS release, then install TauFW, NanoAODTools and Combine
 
@@ -41,7 +41,7 @@ The last two commands allow you access to samples on DAS (you need to insert vom
 
 # Run PicoProducer 
 Go to `TauFW/PicoProducer`.
-<br /> The first step is to setup the configuration file `TauFW/PicoProducer/config/config.json`. 
+<br /> The first step is to setup the configuration file `TauFW/PicoProducer/config/config.json` by linking the "era" to the "sample" and the "channel" to the "module". 
 
 ```
 pico.py set era 2018UL tutorial/samples_UL2018.py
