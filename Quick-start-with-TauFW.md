@@ -23,9 +23,9 @@ git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsA
 cd HiggsAnalysis/CombinedLimit
 git fetch origin
 git checkout v9.1.0
-cd $CMSSW/src
+cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
-cd $CMSSW/src
+cd $CMSSW_BASE/src
 scramv1 b clean; scramv1 b
 ```
 
