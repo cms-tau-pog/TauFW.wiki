@@ -190,7 +190,7 @@ hist = sample.gethist('m_vis',40,0,200,"pt_1>30 && pt_2>30")
 hist = sample.gethist('m_vis',[0,40,50,60,70,90,100,120,200],"pt_1>30 && pt_2>30")
 hist = sample.gethist(var,"pt_1>30 && pt_2>30")
 ```
-To speed up things, it can create histograms in parallel with [`MultiDraw`](../blob/master/Plotter/python/plot/MultiDraw.py):
+To speed up things, it can create histograms in parallel with [`RDataFrame`](https://root.cern/doc/master/classROOT_1_1RDataFrame.html):
 ```
 vars = [
   Variable('m_vis', 40,0,200),
@@ -401,19 +401,19 @@ sampleset.split('DY',[
 The `SampleSet` class can create and fill histograms for you:
 ```
 result = samples.gethists(var,selection)
-print result.var                 # Variable
-print result.data                # TH1D
-print result.exp                 # list of TH1Ds
+print(result.var)                # Variable
+print(result.data)               # TH1D
+print(result.exp)                # list of TH1Ds
 var, datahist, exphists = result # Variable, TH1D, list
 ```
-Or with `MultiDraw` for many variables:
+Or with for a list of variables to fill histograms in parallel:
 ```
 result = samples.gethists(vars,selection)
-print result.vars                # list of Variable
-print result.data                # dictionary of Variable object to TH1D
-print result.exp                 # dictionary of Variable object to list of TH1Ds
+print(result.vars)               # list of Variable
+print(result.data)               # dictionary of Variable object to TH1D
+print(result.exp)                # dictionary of Variable object to list of TH1Ds
 for var, datahist, exphists in result:
-  print var, datahist, exphists  # Variable, TH1D, list
+  print(var, datahist, exphists) # Variable, TH1D, list
 ```
 Here, `result` is a [`HistSet`](../blob/master/Plotter/python/sample/HistSet.py) object, which contains a list of `Variable` objects,
 and dictionaries for data and MC histograms.
@@ -505,5 +505,5 @@ loadTauIDSF("sfs.root",'Medium')
 sf = getTauIDSF(dm,genmatch)
 ```
 or used as in variable, selection or weight expressions
-in `TTree::Draw` or `TTree::MultiDraw` (including via `Sample.gethist`).
+in `TTree::Draw` or `RDataFrame` (including via `Sample.gethist`).
 Some examples of usage are shown in [`test/testMacros.py`](../blob/master/Plotter/test/testMacros.py).
