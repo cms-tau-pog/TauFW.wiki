@@ -67,7 +67,8 @@ pico.py write -y 2018UL --nevts
 ```
 and then give it as input in  `tutorial/samples_UL2018.py`.
 
-<br /> You might have noticed that for each sample there are multiple root files that need now to be merged with `hadd`. Run
+<br /> You might have noticed that for each sample there are multiple root files that need now to be merged with `hadd`.
+<br /> To do so, run:
 
 ```
 pico.py hadd -y 2018UL -c mutau
