@@ -82,10 +82,11 @@ Now you are ready to plot relevant event variables to check e.g. Data-MonteCarlo
 cd $CMSSW_BASE/src/TauFW/Plotter/tutorial
 python3 plot.py -y 2018UL -c mutau
 ```
-The three ingredients of this step are:
+The `tutorial` folder contains:
 - `plot.py` which defines the histograms to plot 
-- `config/samples.py` that contains a list of the processes to include in the plots together with relevant information (cross-sections, initial number of events if needed, weights etc...)
-- `config/setup_mutau.yml` that defines the selections
+-  `config`:
+    - `samples.py` that contains a list of the processes to include in the plots together with relevant information (cross-sections, initial number of events if needed, weights etc...)
+    - `setup_mutau.yml` that defines the selections
 
 You can run the plotter for all the selections defined in the setup or a subset of them or just the baseline doing like
 
