@@ -94,7 +94,7 @@ python3 plot.py -y 2018UL -c mutau -S baseline
 In a similar way, you can decide to plot only some of the variables defined, doing 
 
 ```
-python3 plot.py -y 2018 -c mutau -V m_vis
+python3 plot.py -y 2018UL -c mutau -V m_vis
 ```
 The plots will be available in the `plots/` folder.
  
