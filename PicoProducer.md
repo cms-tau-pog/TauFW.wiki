@@ -131,19 +131,15 @@ pico.py channel mutau_TESUp ModuleMuTau 'tessys=Up'
 pico.py channel mutau_TES1p03 ModuleMuTau 'tes=1.03'
 ```
 
-## Sample list
-To link an era to your favorite sample list in [`samples/`](../blob/master/PicoProducer/samples/), do
+## Sample lists
+
+The nanoAOD samples you like to process should be specified in a list inside a python file, which are stored in [`samples/`](../blob/master/PicoProducer/samples).
+Each era (year) should be linked to a particular sample list by doing for example
 ```
 pico.py era 2016 sample_2016.py
 ```
 
-
-## Samples
-
-The nanoAOD samples you like to process should be specified in python file in [`samples/`](../blob/master/PicoProducer/samples).
-Each era (year) should be linked to a sample list, as explained above.
-The file must include a python list called `samples`, containing [`Sample`](../blob/master/PicoProducer/python/storage/Sample.py) objects
-(or those from the derived `MC` and `Data` classes). For example,
+Such a python file must include a simple python list called `samples`, which contains [`Sample`](../blob/master/PicoProducer/python/storage/Sample.py) objects. For example,
 ```
 samples = [
   Sample('DY','DYJetsToLL_M-50',
@@ -152,7 +148,10 @@ samples = [
   )
 ]
 ```
-The `Samples` class takes at least three arguments:
+To distinguish real from simulated data samples, you either set the keyword `dtype`,
+or use the `MC` and `Data` subclasses instead.
+
+The `Sample` class takes at least three arguments:
 1. The first string is a user-chosen name to group samples together (e.g. `'DY'`, `'TT'`, `'VV'`, `'Data'`).
 2. The second is a custom, unique short name for the sample  (e.g. `'DYJetsToLL_M-50'`, `'SingleMuon_Run2016C'`). 
 3. The third and optionally additional arguments are the full DAS paths of the sample.
@@ -261,11 +260,9 @@ To give the output files a specific tag, use `-t`.
 If there are many small files, they can be combined with `--filesperjob`,
 or if there are a lot of large files, `--maxevts` can be used to limit the number of events processed per job.
 These parameters can also be set globally in the configuration, or for each sample individually in the sample list.
-WARNING! `--maxevts` has not been fully validated yet, and it does not work for skimming yet,
-see [issue #269 in nanoAOD-tools](https://github.com/cms-nanoAOD/nanoAOD-tools/issues/269).
 
-You can force the use of GRID files from DAS with `--dasfiles` as opposed to local nanoAOD files,
-which is useful for the skimming step:
+You can force the use of GRID files from DAS with `--dasfiles` as opposed to nanoAOD files stored on a local storage system.
+This is useful for the skimming step:
 ```
 pico.py submit -y 2016 -c mutau --dasfiles
 ```
@@ -295,7 +292,7 @@ pico.py status -y 2016 -c mutau --das
 If your jobs fail (status `FAIL` or `MISS`), please see
 [Why do my jobs fail ?](#why-do-my-jobs-fail-) in the FAQ below.
 
-### Resubmission
+## Resubmission
 If jobs failed, you can resubmit with
 ```
 pico.py resubmit -y 2016 -c mutau
@@ -341,8 +338,8 @@ pico.py run -y 2016 -c mutau -s DY TT -E 'tes=0.97' -t _TES0p97
 ```
 The keyword argument, e.g. `tes` for tau energy scale,
 must already be defined in the analysis module linked to the channel, see e.g.
-[here](https://github.com/cms-tau-pog/TauFW/blob/91206107e6adb564ef4fb8b92e023a0c1744a7f8/PicoProducer/python/analysis/ModuleTauPair.py#L35)
-[here](https://github.com/cms-tau-pog/TauFW/blob/91206107e6adb564ef4fb8b92e023a0c1744a7f8/PicoProducer/python/analysis/ModuleMuTau.py#L121-L129)
+[here](https://github.com/cms-tau-pog/TauFW/blob/90d4fbf217564f61c3033caece2911ade3f50085/PicoProducer/python/analysis/ModuleTauPair.py#L37) &
+[here](https://github.com/cms-tau-pog/TauFW/blob/90d4fbf217564f61c3033caece2911ade3f50085/PicoProducer/python/analysis/ModuleMuTau.py#L122-L134)
 for `ModuleMuTau`.
 And extra tag should be added with `-t` to avoid overwriting the nominal analysis output.
 As a shortcut, you can define a new channel with the same module, but a different setting:
@@ -378,7 +375,7 @@ and the module's filename should be the same as the class.
 See for example [`HTCondor.py`](../blob/master/PicoProducer/python/batch/HTCondor.py).
 If you need extra (shell) scripts, leave them in `python/batch` as well.
 Then you need to implement your `submit` command to the `main_submit` function in
-[`python/pico/job.py`](https://github.com/cms-tau-pog/TauFW/blob/5d35595d5c0e669ed2922b8b3c6678cefaf52427/PicoProducer/python/pico/job.py#L782-L805),
+[`python/pico/job.py`](https://github.com/cms-tau-pog/TauFW/blob/90d4fbf217564f61c3033caece2911ade3f50085/PicoProducer/python/pico/job.py#L788-L806),
 where you define the script and some extra keyword options via `jkwargs`, for example:
 ```
 def main_submit(args):
@@ -419,7 +416,7 @@ If you want, you can also add the path of your storage element to `getsedir` in 
 This help function automatically sets the default paths for new users, based on the host and user name.
 
 ## Analysis module
-Detailed instructions to create an analysis module are provided [in the README of `python/analysis`](../blob/master/PicoProducer/python/analysis/#PicoProducer-Analysis-Code).
+Detailed instructions to create an analysis module are provided in [the PicoProducer wiki page](#PicoProducer-analysis).
 
 If you want to share your analysis module (e.g. for TauPOG measurements),
 please make a new directory in `python/analysis`,
@@ -448,7 +445,7 @@ Here are some frequently asked questions and hints during troubleshooting.
 * [How do I make my own analysis module ?](#how-do-i-make-my-own-analysis-module-)<br>
 * [What should be the format of my "pico" analysis ntuples ?](#what-should-be-the-format-of-the-pico-analysis-ntuples-)<br>
 * [How do I plot my analysis output ?](#how-do-i-plot-my-analysis-output-)<br>
-* [Why do I get a `ImportError: No module named TauPOG.TauIDSFs.TauIDSFTool` error message ?](#why-do-I-get-a-ImportError-No-module-named-TauPOG-TauIDSFs-TauIDSFTool-error-message-)<br>
+* [Why do I get a `ImportError: No module named TauPOG.TauIDSFs.TauIDSFTool` error message ?](#why-do-i-get-a-importerror-no-module-named-taupogtauidsfstauidsftool-error-message-)<br>
 * [Why do I get a `no branch named ...` error message ?](#why-do-i-get-a-no-branch-named--error-message-)<br>
 * [Why do I get a `no branch named MET_pt_nom` error message ?](#why-do-i-get-a-no-branch-named-met_pt_nom-error-message-)<br>
 * [Why do my jobs fail ?](#why-do-my-jobs-fail-)<br>
