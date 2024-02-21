@@ -60,8 +60,8 @@ test/testStack.py -v2
 ```
 
 <p align="center">
-  <img src="../docs/testStack_m_vis_ratio.png" alt="Data-MC with Stack class" width="420" hspace="20"/>
-  <img src="../docs/testStack_njets_ratio_logy.png" alt="Data-MC comparison with Stack class" width="420"/>
+  <img src="../blob/master/docs/testStack_m_vis_ratio.png?raw=true" alt="Data-MC with Stack class" width="420" hspace="20"/>
+  <img src="../blob/master/docs/testStack_njets_ratio_logy.png?raw=true" alt="Data-MC comparison with Stack class" width="420"/>
 </p>
 
 
@@ -236,9 +236,9 @@ by [`makelatex` in `python/plot/string.py`](python/plot/string.py). To disable t
 option to the `Plot.draw`, `Plot.drawlegend` and , `Plot.drawtext` functions.
 
 <p align="center">
-  <img src="../docs/testStyle_legend.png" alt="Legend with common SM processes" width="220" hspace="10"/>
-  <img src="../docs/testStyle_legend_split.png" alt="Legend with some processes split" width="220" hspace="10"/>
-  <img src="../docs/testStyle_legend_DMs.png" alt="Legend with Z -> tautau split into decay modes" width="200"/>
+  <img src="../blob/master/docs/testStyle_legend.png?raw=true" alt="Legend with common SM processes" width="220" hspace="10"/>
+  <img src="../blob/master/docs/testStyle_legend_split.png?raw=true" alt="Legend with some processes split" width="220" hspace="10"/>
+  <img src="../blob/master/docs/testStyle_legend_DMs.png?raw=true" alt="Legend with Z -> tautau split into decay modes" width="200"/>
 </p>
 
 
