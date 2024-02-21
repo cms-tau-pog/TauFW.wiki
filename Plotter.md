@@ -15,9 +15,11 @@ plots.close()
 ```
 
 <p align="center" vertical-align: middle>
-  <img src="../docs/testHists.png" alt="Gaussians with Plot class" width="420" hspace="20"/>
-  <img src="../docs/testHists_ratio_logy.png" alt="Gaussians with Plot class and ratio plot" width="420"/>
+  <img src="../blob/master/docs/testHists.png?raw=true" alt="Gaussians with Plot class" width="420" hspace="20"/>
+  <img src="../blob/master/docs/testHists_ratio_logy.png?raw=true" alt="Gaussians with Plot class and ratio plot" width="420"/>
 </p>
+
+
 
 ## Data-MC comparison
 If you want to make a data-MC comparison between a data histogram `datahist` and
