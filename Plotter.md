@@ -3,7 +3,7 @@
 ## Histogram comparison
 Some classes are provided to facilitate making plots in CMS style.
 If you have a list of histograms, `hists`, you want to compare with a ratio plot,
-use the [`Plot`](python/plot/Plot.py) class, e.g.
+use the [`Plot`](../blob/master/Plotter/python/plot/Plot.py) class, e.g.
 ```
 from TauFW.Plotter.plot.Plot import Plot, CMSStyle
 CMSStyle.setCMSEra(2018)
@@ -24,7 +24,7 @@ plots.close()
 ## Data-MC comparison
 If you want to make a data-MC comparison between a data histogram `datahist` and
 a list of expected SM processes, `exphists`,
-you can use the [`Stack`](python/plot/Stack.py) class, with something like
+you can use the [`Stack`](../blob/master/Plotter/python/plot/Stack.py) class, with something like
 ```
 from TauFW.Plotter.plot.Stack import Stack, CMSStyle
 CMSStyle.setCMSEra(2018)
@@ -38,7 +38,7 @@ plots.close()
 ```
 
 ## Single 2D histograms
-You can create 2D histograms using the [`Plot2D`](python/plot/Plot2D.py) class, e.g.
+You can create 2D histograms using the [`Plot2D`](../blob/master/Plotter/python/plot/Plot2D.py) class, e.g.
 ```
 from TauFW.Plotter.plot.Plot2D import Plot2D
 CMSStyle.setCMSEra(2018)
@@ -53,7 +53,7 @@ plots.close()
 
 
 ## Examples
-Simple examples of usage of `Plot` and `Stack` are provided in [`test/`](test/), run as
+Simple examples of usage of `Plot` and `Stack` are provided in [`test/`](../blob/master/Plotter/test/), run as
 ```
 test/testPlot.py -v2
 test/testStack.py -v2
@@ -66,7 +66,7 @@ test/testStack.py -v2
 
 
 ## CMS style
-[`CMSStyle.py`](python/plot/CMSStyle.py) provides tools to make a plot have the CMS style.
+[`CMSStyle.py`](../blob/master/Plotter/python/plot/CMSStyle.py) provides tools to make a plot have the CMS style.
 The luminosity and center-of-mass energy are automatically set for a given year,
 ```
 CMSStyle.setCMSEra(2018)
@@ -84,7 +84,7 @@ CMSStyle.era_dict['UL2018'] = "2018"
 
 
 # Variable
-A [`Variable`](python/plot/Variable.py) class is provided to contain variable name (e.g. `pt_1`),
+A [`Variable`](../blob/master/Plotter/python/plot/Variable.py) class is provided to contain variable name (e.g. `pt_1`),
 title (e.g. `Leading p_{T} [GeV]`) and the binning (`nbins,xmin,xmax` or a list of bins edges), for example:
 ```
 from TauFW.Plotter.plot.Variable import Variable
@@ -118,7 +118,7 @@ yvar = Variable('pt_1',40,0,200,logy=True,ymargin=1.4)
 plot = Plot(xvar,hists)
 plot2D = Plot2D(xvar,yvar,hist2D)
 ```
-Examples are provided in [`test/testVariables.py`](test/testVariables.py).
+Examples are provided in [`test/testVariables.py`](../blob/master/Plotter/test/testVariables.py).
 
 ## Context
 Often, plots need to be adjusted for different selections.
@@ -147,11 +147,11 @@ for channel in channels:
      var.changecontext(channel,sel)
 ```
 
-To see how this works in action, please play around with [`test/testVariables.py`](test/testVariables.py).
+To see how this works in action, please play around with [`test/testVariables.py`](../blob/master/Plotter/test/testVariables.py).
 
 
 # Sample
-A [`Sample`](python/sample/Sample.py) class is provided to contain and interface your analysis ntuples (`pico`).
+A [`Sample`](../blob/master/Plotter/python/sample/Sample.py) class is provided to contain and interface your analysis ntuples (`pico`).
 It keeps track of a sample's information like title (for legends), filename, cross section, normalization, etc.
 To initialize, you need to pass a unique name, a title (for legends) and a filename:
 ```
@@ -170,7 +170,7 @@ otherwise, the user should pass it directly with `nevts` or `sumw`:
 sample = Sample("TT,"t#bar{t}","TT_mutau.root",831.76,nevts=76915549,lumi=59.7)
 ```
 Instead of passing the integrated luminosity with `lumi` (in units of inverse fb) to `Sample`, you can set it globally
-in [`python/sample/utils.py`](python/sample/utils.py) by passing the era like this:
+in [`python/sample/utils.py`](../blob/master/Plotter/python/sample/utils.py) by passing the era like this:
 ```
 from TauFW.Plotter.sample.utils import setera
 setera(2018)
@@ -190,7 +190,7 @@ hist = sample.gethist('m_vis',40,0,200,"pt_1>30 && pt_2>30")
 hist = sample.gethist('m_vis',[0,40,50,60,70,90,100,120,200],"pt_1>30 && pt_2>30")
 hist = sample.gethist(var,"pt_1>30 && pt_2>30")
 ```
-To speed up things, it can create histograms in parallel with [`MultiDraw`](python/plot/MultiDraw.py):
+To speed up things, it can create histograms in parallel with [`MultiDraw`](../blob/master/Plotter/python/plot/MultiDraw.py):
 ```
 vars = [
   Variable('m_vis', 40,0,200),
@@ -217,13 +217,13 @@ for subsample in sample.splitsamples:
 ```
 Each component is defined by a unique name (e.g. `'ZTT'` and `'ZJ'`), a title `"Real tau"`, and a cut,
 which must be orthogonal to the others to avoid overlap.
-Examples are provided in [`test/testSamples.py`](test/testSamples.py):
+Examples are provided in [`test/testSamples.py`](../blob/master/Plotter/test/testSamples.py):
 ```
 test/testSamples.py -v2
 ```
 
 ## Sample style
-The color and title style is predefined by dictionaries in [`python/sample/SampleStyle.py`](python/sample/SampleStyle.py).
+The color and title style is predefined by dictionaries in [`python/sample/SampleStyle.py`](../blob/master/Plotter/python/sample/SampleStyle.py).
 These dictionaries are used to automatically set the color for `Sample` object if none is passed.
 You can change the default sample colors and title to your preference as
 ```
@@ -232,7 +232,7 @@ STYLE.sample_colors['ZTT'] = kOrange-4
 STYLE.sample_titles['ZTT'] = "Z -> #tau#tau
 ```
 Some string patterns for axis titles and legend entries are automatically converted to LaTeX format
-by [`makelatex` in `python/plot/string.py`](python/plot/string.py). To disable this, pass the `latex=False`
+by [`makelatex` in `python/plot/string.py`](../blob/master/Plotter/python/plot/string.py). To disable this, pass the `latex=False`
 option to the `Plot.draw`, `Plot.drawlegend` and , `Plot.drawtext` functions.
 
 <p align="center">
@@ -243,7 +243,7 @@ option to the `Plot.draw`, `Plot.drawlegend` and , `Plot.drawtext` functions.
 
 
 # Sample set
-The [`SampleSet`](python/sample/SampleSet.py) class helps to contain data and MC `Samples` objects:
+The [`SampleSet`](../blob/master/Plotter/python/sample/SampleSet.py) class helps to contain data and MC `Samples` objects:
 ```
 from TauFW.Plotter.sample.SampleSet import SampleSet
 samples = SampleSet(datasample,expsamples)
@@ -254,7 +254,7 @@ while `expsamples` is a simple python list of `Sample` objects wrapping MC ntupl
 
 ## Initialization via table
 To make initialization of sample sets of `pico` ntuples easier,
-you can use the help function [`getsampleset`](python/sample/utils.py), for example:
+you can use the help function [`getsampleset`](../blob/master/Plotter/python/sample/utils.py), for example:
 ```
 expsamples = [ # table of MC samples to be converted to Sample objects
   ('DY', "DYJetsToLL_M-10to50",  "Drell-Yan 10-50", 18610.0, {'extraweight': 'zptweight'} ),
@@ -306,13 +306,13 @@ sampleset.printtable()
 ```
 The luminosity-cross section normalization is given by the `norm` column, which is [described above](#Sample).
 
-A full example is given in [`test/plotPico.py`](test/plotPico.py).
+A full example is given in [`test/plotPico.py`](../blob/master/Plotter/test/plotPico.py).
 This script assumes a complete list of 2016 `pico` ntuples in the [`mutau` channel](../PicoProducer/python/analysis/ModuleMuTau.py).
 
 ## Joining samples
 Sometimes you want to group samples into one bigger merged sample,
 to reduce the number of backgrounds on your plots, or treat them as one in a fit.
-This can be done with by using the [`MergedSample`](python/sample/MergedSample.py) class,
+This can be done with by using the [`MergedSample`](../blob/master/Plotter/python/sample/MergedSample.py) class,
 but `SampleSet` provides a help function that does it for you, for example,
 ```
 sampleset.join('DY',               name='DY', title="Drell-Yan"           )
@@ -330,7 +330,7 @@ Therefore a special "stitching" procedure is needed that changes the effective
 luminosity-cross section normalization per "jet-bin", before they are merged into one big sample.
 The method is explained [[https://twiki.cern.ch/twiki/bin/view/CMS/MCStitching|on this TWiki page]].
 
-You can use the [`stitch` help function](python/sample/utils.py) to do it automatically:
+You can use the [`stitch` help function](../blob/master/Plotter/python/sample/utils.py) to do it automatically:
 ```
 sampleset.stitch("W*Jets",   incl='WJ', name='WJ'                               )
 sampleset.stitch("DY*J*M-50",incl='DYJ',name="DY_M-50",title="Drell-Yan M=50GeV")
@@ -340,7 +340,7 @@ The keyword argument `incl` is the search term to identify the inclusive samples
 As per HTT convention, the branch variable name that indicates the number of partons ("jets") is called `NUP`.
 This variable corresponds to [`LHE_Njets` in nanoAOD](https://github.com/cms-sw/cmssw/blob/master/PhysicsTools/NanoAOD/plugins/LHETablesProducer.cc).
 
-To understand how the normalization is computed, look in [`python/sample/utils.py`](python/sample/utils.py),
+To understand how the normalization is computed, look in [`python/sample/utils.py`](../blob/master/Plotter/python/sample/utils.py),
 and pass `stitch` the option `verbosity=2` to printout a table.
 
 The k-factor is computed on the fly. You can set the (N)NLO cross section via the `xsec` keyword,
@@ -384,7 +384,7 @@ sampleset.printtable()
 >>> ├─ ST_tW_antitop           ST atW                         35.85    4980600.0  174107294.88     0.007  
 >>> └─ TT                      ttbar                         831.76   76915549.0   76914152.00     0.388  ttptweight
 ```
-This is the output of the full example given in [`test/plotPico.py`](test/plotPico.py).
+This is the output of the full example given in [`test/plotPico.py`](../blob/master/Plotter/test/plotPico.py).
 This script assumes a complete list of 2016 `pico` ntuples in the [`mutau` channel](../PicoProducer/python/analysis/ModuleMuTau.py).
 
 ## Splitting samples
@@ -415,7 +415,7 @@ print result.exp                 # dictionary of Variable object to list of TH1D
 for var, datahist, exphists in result:
   print var, datahist, exphists  # Variable, TH1D, list
 ```
-Here, `result` is a [`HistSet`](python/sample/HistSet.py) object, which contains a list of `Variable` objects,
+Here, `result` is a [`HistSet`](../blob/master/Plotter/python/sample/HistSet.py) object, which contains a list of `Variable` objects,
 and dictionaries for data and MC histograms.
 
 Alternatively, you can immediately prepare the histograms into a `Stack` plot:
@@ -431,8 +431,8 @@ Examples are provided in `test/testSamples.py`.
 
 ## Data-driven methods
 Data-driven background methods like QCD or j → 𝜏<sub>h</sub> fake estimation can be added as plug-ins
-in [`python/methods/`](python/methods/). A python file should contain a function of the same name,
-e.g. for the [`QCD_OSSS.py`](python/methods/QCD_OSSS.py) example:
+in [`python/methods/`](../blob/master/Plotter/python/methods/). A python file should contain a function of the same name,
+e.g. for the [`QCD_OSSS.py`](../blob/master/Plotter/python/methods/QCD_OSSS.py) example:
 ```
 from TauFW.Plotter.sample.SampleSet import SampleSet
 def QCD_OSSS(self, variables, selection, **kwargs):
@@ -455,7 +455,7 @@ where `0` means on the top, and `-1` means on the bottom.
 # Plotting script
 
 ## Stacked data-MC
-An example of a plotting script for data/MC comparisions is given by [`plot.py`](plot.py).
+An example of a plotting script for data/MC comparisions is given by [`plot.py`](../blob/master/Plotter/plot.py).
 It can be run for a given channel and era as
 ```
 ./plot.py -c mutau -y 2018
@@ -476,7 +476,7 @@ WARNING: If you are using py3, run with the `--serial` option:
 Similarly, `plot_v10.py` produces the same useful plots as `plot.py` but loads the `SampleSet` from `config/samples_v10.py` designed ofr nanoV10 samples.
  
 ## 2D histograms
-An example of a 2D plotting script is given by [`plot2D.py`](plot2D.py).
+An example of a 2D plotting script is given by [`plot2D.py`](../blob/master/Plotter/plot2D.py).
 It creates 2D histograms for a specified samples. The samples are defined in `config/samples.py`.
 Edit the desired variable pairs and selections in the script, and run for example as
 ```
@@ -486,16 +486,17 @@ Edit the desired variable pairs and selections in the script, and run for exampl
 
 # Macros
 
-Several macros with help functions are provided in [`python/macros/`](python/macros).
+Several macros with help functions are provided in [`python/macros/`](../blob/master/Plotter/python/macros)
+and [`python/corrections/`](../blob/master/Plotter/python/corrections).
 Their functions can be loaded using `ROOT` directly, e.g.
 ```
 from ROOT import gROOT
-gROOT.ProcessLine(".L python/macros/tauIDSF.C+O")
+gROOT.ProcessLine(".L python/corrections/tauIDSF.C+O")
 ```
 or via the help function `loadmacro` as
 ```
 from TauFW.Plotter.sample.utils import loadmacro
-loadmacro("python/macros/tauIDSF.C")
+loadmacro("python/corrections/tauIDSF.C")
 ```
 After that, it can be imported from ROOT
 ```
@@ -505,4 +506,4 @@ sf = getTauIDSF(dm,genmatch)
 ```
 or used as in variable, selection or weight expressions
 in `TTree::Draw` or `TTree::MultiDraw` (including via `Sample.gethist`).
-Some examples of usage are shown in [`test/testMacros.py`](test/testMacros.py).
+Some examples of usage are shown in [`test/testMacros.py`](../blob/master/Plotter/test/testMacros.py).
