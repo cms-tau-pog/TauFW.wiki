@@ -1,11 +1,11 @@
-This package runs the [post-processors](https://github.com/cms-nanoAOD/nanoAOD-tools) on nanoAOD.
+This package provides tools to run post-processors on nanoAOD files.
 There are two modes:
 1. **Skimming**: Skim nanoAOD by removing [unneeded branches](../blob/master/PicoProducer/python/processors/keep_and_drop_skim.txt),
                  bad data events (using [data certification JSONs](../blob/master/PicoProducer/data/json)),
                  add things like JetMET corrections. Output still has a nanoAOD format.
                  This step is optional, but allows you to run your analysis faster as it is saved locally.
 2. **Analysis**: Analyze nanoAOD events by pre-selecting events and objects and constructing new variables.
-                 The main analysis code is found in [`python/analysis/`](../blob/master/PicoProducer/python/analysis).
+                 The main analysis code is found in [`python/analysis/`](../blob/master/PicoProducer/python/analysis) and instructions are in [this wiki page](https://github.com/cms-tau-pog/TauFW/wiki/PicoProducer-analysis).
                  The output is a custom tree format we will refer to as _pico_.
 
 A central script called [`pico.py`](../blob/master/PicoProducer/scripts/pico.py) allows you to run both modes of nanoAOD processing,
@@ -18,7 +18,7 @@ You can link several skimming or analysis modules to so-called _channels_.
 # Installation
 
 You need to have CMSSW and [`NanoAODTools`](https://github.com/cms-nanoAOD/nanoAOD-tools) installed,
-see the [README in the parent directory](Installation). Test the installation with
+see the [Installation wiki page](Installation). Test the installation with
 ```
 pico.py --help
 ```
