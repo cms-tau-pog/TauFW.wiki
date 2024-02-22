@@ -57,6 +57,10 @@ If everything worked out correctly you should find a root file named `pico_mutau
 ```
 pico.py submit -y 2018UL -c mutau
 ```
+If jobs failed, you can resubmit with:
+```
+pico.py resubmit -y 2018UL -c mutau
+```
 The configuration scripts for the available batch systems are in `TauFW/PicoProducer/python/batch/`.
 <br /> The job output will be in `TauFW/PicoProducer/output/2018UL/mutau/`.
 
