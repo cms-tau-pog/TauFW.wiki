@@ -107,3 +107,10 @@ The plots will be available in the `plots/` folder.
 
 
 # Run Fitter
+
+First step is creating the input for the datacard. In the `/Fitter/tutorial` do 
+
+```
+python3 createinputs.py -c mutau -y 2018UL
+```
+
