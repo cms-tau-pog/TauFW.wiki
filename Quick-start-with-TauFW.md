@@ -123,7 +123,8 @@ It will create root files in the `input/` folder. For this quick tutorial the in
 ````
 python3 harvestcards.py input/ztt_tid_mvis_dm0_pt20to150_mt-2018UL.inputs.root -y 2018UL -w Medium -t dm0
 ````
-Then generate the workspace
+The card and the input root file can be found in the `cards/` folder.
+<br /> Next generate the workspace
 
 ```
 text2workspace.py cards/ztt_Medium_2018UL_dm0.card.txt -m 90
