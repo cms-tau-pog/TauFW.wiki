@@ -117,5 +117,5 @@ First step is creating the input for the datacard. In the `/Fitter/tutorial` do
 ```
 python3 createinputs.py -c mutau -y 2018UL
 ```
-It will create root files in the `input/` folder. For this quick tutorial the inputs are divided only by DMs, while for the usual SF measurement bins in p~T~ are also used. 
+It will create root files in the `input/` folder. For this quick tutorial the inputs are divided only by DMs, while for the usual SF measurement bins in p<sub>T</sub> are also used. 
 
