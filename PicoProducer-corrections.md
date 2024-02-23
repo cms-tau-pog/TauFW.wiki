@@ -69,8 +69,7 @@ Several classes are available to get corrections for electrons, muons and hadron
 * `ElectronSFs.py` class to get electron trigger / identification / isolation SFs
 
 `ROOT` files with efficiencies and SFs are saved in
-[`PicoProducer/data/lepton`](../blob/master/PicoProducer/data/lepton)
-and [`PicoProducer/data/tau`](../blob/master/PicoProducer/data/tau).
+[`PicoProducer/data/lepton`](../blob/master/PicoProducer/data/lepton).
 Scale factors can be found here:
 * muon efficiencies and SFs: [Muon POG Run-II Recommendations](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceSelectionAndCalibrationsRun2) ([2016 Legacy](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceEffs2016LegacyRereco), [2017](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceEffs2017), [2018](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceEffs2018))
 * electron efficiencies and SFs: [Electron POG](https://twiki.cern.ch/twiki/bin/view/CMS/EgammaIDRecipesRun2) ([2017](https://twiki.cern.ch/twiki/bin/view/CMS/Egamma2017DataRecommendations))
