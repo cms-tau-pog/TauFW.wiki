@@ -21,7 +21,7 @@ The MC profile can be taken from the distribution of the `Pileup_nTrueInt` varia
 and then extracted with [`PicoProducer/data/pileup/getPileupProfiles.py`](../blob/master/PicoProducer/data/pileup/getPileupProfiles.py).
 Most analysis modules already store the relevant information,
 but for a quick run, one can also use the simple, reduced module,
-[`PicoProducer/python/analysis/PileUp.py`](../analysis/PileUp.py).
+[`PicoProducer/python/analysis/PileUp.py`](../blob/master/PicoProducer/python/analysis/PileUp.py).
 Run it as:
 ```
 pico.py channel pileup PileUp # link channel to module
@@ -121,7 +121,7 @@ The event weight is calculated according to [this method](https://twiki.cern.ch/
 ## Computing the b tag efficiencies
 The b tag efficiencies are analysis-dependent. They can be computed from the analysis output run on MC samples.
 For each (pre-)selected MC event, fill the numerator and denominator histograms with `BTagWeightTool.fillEfficiencies`,
-after removing overlap with other selected objects, e.g. the muon and tau object in [`ModuleMuTau.py`](../python/analysis/ModuleMuTau.py):
+after removing overlap with other selected objects, e.g. the muon and tau object in [`ModuleMuTau.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py):
 <pre>
   def analyze(self, event):
     # select isolated muon and tau
