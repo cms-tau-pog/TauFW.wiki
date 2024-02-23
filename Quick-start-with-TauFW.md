@@ -57,6 +57,10 @@ If everything worked out correctly you should find a root file named `pico_mutau
 ```
 pico.py submit -y 2018UL -c mutau
 ```
+You can check the job status with:
+```
+pico.py status -y 2018UL -c mutau
+```
 If jobs failed, you can resubmit with:
 ```
 pico.py resubmit -y 2018UL -c mutau
