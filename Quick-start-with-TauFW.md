@@ -118,4 +118,8 @@ First step is creating the input for the datacard. In the `/Fitter/tutorial` do
 python3 createinputs.py -c mutau -y 2018UL
 ```
 It will create root files in the `input/` folder. For this quick tutorial the inputs are divided only by DMs, while for the usual SF measurement bins in p<sub>T</sub> are also used. 
+<br /> Next step is datacard creation. E.g. for the DM0 do
 
+````
+python3 harvestcards.py input/ztt_tid_mvis_dm0_pt20to150_mt-2018UL.inputs.root -y 2018UL -w Medium
+````
