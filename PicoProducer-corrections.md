@@ -38,18 +38,6 @@ Comparisons are shown here:
 [UL2017](https://ineuteli.web.cern.ch/ineuteli/pileup/UL2017/), and
 [UL2018](https://ineuteli.web.cern.ch/ineuteli/pileup/UL2018/).
 
-Please note that some (pre-UL) 2017 samples had a buggy pileup module, and need to be treated separately,
-see [this](https://hypernews.cern.ch/HyperNews/CMS/get/generators/4060.html?inline=-1) or
-[this HyperNews post](https://hypernews.cern.ch/HyperNews/CMS/get/physics-validation/3128.html).
-`PileupTool.py` manually checks for some of these samples with the `hasBuggyPU` help function.
-Also, [`PicoProducer/data/pileup/getPileupProfiles.py`](../blob/master/PicoProducer/data/pileup/getPileupProfiles.py) splits
-the 2017 MC pileup profiles into those of the buggy (`old_pmx`) and fixed (`new_pmx`) samples.
-You can find out if your favorite samples has a buggy pileup profile by passing its DAS path to
-[`PicoProducer/data/pileup/checkBuggyPileup2017.sh`](../blob/master/PicoProducer/data/pileup/checkBuggyPileup2017.sh), which makes use of `dasgoclient`:
-```
-./pileup/checkBuggyPileup2017.sh /DY*JetsToLL_M-50_TuneCP5*mad*/RunIIFall17*/NANOAOD*
-```
-
 <p align="center">
   <img src="../blob/master/docs/pileup_Data-MC_2016_69p2.png?raw=true" alt="Pileup profiles for 2016" width="270" hspace="8"/>
   <img src="../blob/master/docs/pileup_Data-MC_2017_69p2.png?raw=true" alt="Pileup profiles for 2017" width="270" hspace="8"/>
