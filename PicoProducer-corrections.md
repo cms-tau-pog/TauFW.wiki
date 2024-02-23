@@ -1,13 +1,15 @@
 [Under construction; Please note we are migrating phasing out these tools from ROOT files to correctionlib.]
 
-Several tools to get corrections, efficiencies, scale factors (SFs), event weights, etc.
-
-Data for corrections is saved in in [`PicoProducer/data/`](../blob/master/PicoProducer/data)
+Several tools to get corrections are provided in [`PicoProducer/python/corrections/`](../blob/master/PicoProducer/python/corrections)
+These include efficiencies, scale factors (SFs), event weights, etc.
+The data for the corrections are saved in in [`PicoProducer/data/`](../blob/master/PicoProducer/data)
 
 
 # Pileup reweighting
 
-[`PileupTool.py`](PileupTool.py) provides the pileup event weight based on the data and MC profiles in [`PicoProducer/data/pileup/`](pileup).
+[`PileupTool.py`](../blob/master/PicoProducer/python/corrections/PileupTool.py)
+provides the pileup event weight based on the data and MC profiles in
+[`PicoProducer/data/pileup/`](../blob/master/PicoProducer/data/pileup).
 Please note that, as an alternative, the CMS also provide the official
 [`puWeightProducer.py`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/modules/common/puWeightProducer.py) module,
 which adds the weights to the nanoAOD.
@@ -67,7 +69,9 @@ Several classes are available to get corrections for electrons, muons and hadron
 * `MuonSFs.py`: class to get muon trigger / identification / isolation SFs
 * `ElectronSFs.py` class to get electron trigger / identification / isolation SFs
 
-`ROOT` files with efficiencies and SFs are saved in [`lepton`](lepton) and [`tau`](tau). 
+`ROOT` files with efficiencies and SFs are saved in
+[`PicoProducer/data/lepton`](../blob/master/PicoProducer/data/lepton)
+and [`PicoProducer/data/tau`](../blob/master/PicoProducer/data/tau).
 Scale factors can be found here:
 * muon efficiencies and SFs: [Muon POG Run-II Recommendations](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceSelectionAndCalibrationsRun2) ([2016 Legacy](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceEffs2016LegacyRereco), [2017](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceEffs2017), [2018](https://twiki.cern.ch/twiki/bin/view/CMS/MuonReferenceEffs2018))
 * electron efficiencies and SFs: [Electron POG](https://twiki.cern.ch/twiki/bin/view/CMS/EgammaIDRecipesRun2) ([2017](https://twiki.cern.ch/twiki/bin/view/CMS/Egamma2017DataRecommendations))
@@ -87,7 +91,9 @@ Please use the official TauID tool. Installation instructions are given in the [
 
 # B tagging tools
 
-[`BTagTool.py`](BTagTool.py) provides two classes: `BTagWPs` for saving the working points (WPs) per year and type of tagger, and `BTagWeightTool` to provide b tagging weights. These can be called during the initialization of your analysis module, e.g.:
+[`PicoProducer/python/corrections/BTagTool.py`](../blob/master/PicoProducer/python/corrections/BTagTool.py)
+provides two classes: `BTagWPs` for saving the working points (WPs) per year and type of tagger,
+and `BTagWeightTool` to provide b tagging weights. These can be called during the initialization of your analysis module, e.g.:
 ```
 class ModuleMuTau(Module):
   
@@ -156,7 +162,8 @@ Alternatively, you can use a [simple `C++` macro](../blob/master/PicoProducer/da
 
 
 # Trigger object matching
-For matching trigger objects, please use the [`TrigObjMatcher.py`](TrigObjMatcher.py) tool.
+For matching trigger objects, please use the
+[`PicoProducer/python/corrections/TrigObjMatcher.py`](../blob/master/PicoProducer/python/corrections/TrigObjMatcher.py) tool.
 This tool uses the JSON files in [`PicoProducer/data/trigger`](../blob/master/PicoProducer/data/trigger),
 to get a list of all available trigger filter bits in nanoAOD,
 as well as the commonly used combination of trigger paths per year (at least by ditau analysis).
