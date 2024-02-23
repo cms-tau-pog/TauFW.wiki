@@ -129,3 +129,12 @@ The card and the input root file can be found in the `cards/` folder.
 ```
 text2workspace.py cards/ztt_Medium_2018UL_dm0.card.txt -m 90
 ```
+Run the bash script to perform fit, draw impacts plot and save postfit shape. Here an example for dm 0
+````
+bash ./doFitsAndImpacts.sh Medium 2018UL 0
+````
+Finally the postfit plots can be obtained running
+
+```
+python3 plotpostfit.py -c mt -y 2018UL -wp Medium 
+```
