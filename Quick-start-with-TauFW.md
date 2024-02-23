@@ -121,5 +121,5 @@ It will create root files in the `input/` folder. For this quick tutorial the in
 <br /> Next step is datacard creation. E.g. for the DM0 do
 
 ````
-python3 harvestcards.py input/ztt_tid_mvis_dm0_pt20to150_mt-2018UL.inputs.root -y 2018UL -w Medium
+python3 harvestcards.py input/ztt_tid_mvis_dm0_pt20to150_mt-2018UL.inputs.root -y 2018UL -w Medium -t dm0
 ````
