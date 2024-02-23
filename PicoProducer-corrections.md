@@ -2,12 +2,12 @@
 
 Several tools to get corrections, efficiencies, scale factors (SFs), event weights, etc.
 
-Data for corrections is saved in in [`../../data/`](../../data)
+Data for corrections is saved in in [`PicoProducer/data/`](../blob/master/PicoProducer/data)
 
 
 # Pileup reweighting
 
-[`PileupTool.py`](PileupTool.py) provides the pileup event weight based on the data and MC profiles in [`data/pileup/`](pileup).
+[`PileupTool.py`](PileupTool.py) provides the pileup event weight based on the data and MC profiles in [`PicoProducer/data/pileup/`](pileup).
 Please note that, as an alternative, the CMS also provide the official
 [`puWeightProducer.py`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/modules/common/puWeightProducer.py) module,
 which adds the weights to the nanoAOD.
@@ -17,7 +17,7 @@ The MC profile can be taken from the distribution of the `Pileup_nTrueInt` varia
 ```
     self.out.pileup.Fill(event.Pileup_nTrueInt)
 ```
-and then extracted with [`data/pileup/getPileupProfiles.py`](../../data/pileup/getPileupProfiles.py).
+and then extracted with [`PicoProducer/data/pileup/getPileupProfiles.py`](../blob/master/PicoProducer/data/pileup/getPileupProfiles.py).
 Most analysis modules already store the relevant information,
 but for a quick run, one can also use the simple, reduced module,
 [`PicoProducer/python/analysis/PileUp.py`](../analysis/PileUp.py).
@@ -41,10 +41,10 @@ Please note that some (pre-UL) 2017 samples had a buggy pileup module, and need 
 see [this](https://hypernews.cern.ch/HyperNews/CMS/get/generators/4060.html?inline=-1) or
 [this HyperNews post](https://hypernews.cern.ch/HyperNews/CMS/get/physics-validation/3128.html).
 `PileupTool.py` manually checks for some of these samples with the `hasBuggyPU` help function.
-Also, [`data/pileup/getPileupProfiles.py`](../../data/pileup/getPileupProfiles.py) splits
+Also, [`PicoProducer/data/pileup/getPileupProfiles.py`](../blob/master/PicoProducer/data/pileup/getPileupProfiles.py) splits
 the 2017 MC pileup profiles into those of the buggy (`old_pmx`) and fixed (`new_pmx`) samples.
 You can find out if your favorite samples has a buggy pileup profile by passing its DAS path to
-[`data/pileup/checkBuggyPileup2017.sh`](../../data/pileup/checkBuggyPileup2017.sh), which makes use of `dasgoclient`:
+[`PicoProducer/data/pileup/checkBuggyPileup2017.sh`](../blob/master/PicoProducer/data/pileup/checkBuggyPileup2017.sh), which makes use of `dasgoclient`:
 ```
 ./pileup/checkBuggyPileup2017.sh /DY*JetsToLL_M-50_TuneCP5*mad*/RunIIFall17*/NANOAOD*
 ```
@@ -82,7 +82,7 @@ git clone https://github.com/CMS-HTT/LeptonEfficiencies HTT
 
 # Tau scale factors
 
-Please use the official TauID tool. Installation instructions are given in the [top README](../../../../../#picoproducer).
+Please use the official TauID tool. Installation instructions are given in the [installation wiki page](#Installation).
 
 
 # B tagging tools
@@ -110,7 +110,7 @@ class ModuleMuTau(Module):
 ```
 
 `BTagWeightTool` calculates b tagging reweighting based on the [SFs provided from the BTagging group](https://twiki.cern.ch/twiki/bin/viewauth/CMS/BtagRecommendation#Recommendation_for_13_TeV_Data)
-and analysis-dependent efficiencies measured in MC. These are saved in `ROOT` files in [`data/btag/`](../../data/btag).
+and analysis-dependent efficiencies measured in MC. These are saved in `ROOT` files in [`PicoProducer/data/btag/`](../blob/master/PicoProducer/data/btag).
 The event weight is calculated according to [this method](https://twiki.cern.ch/twiki/bin/viewauth/CMS/BTagSFMethods#1a_Event_reweighting_using_scale).
 
 ## Computing the b tag efficiencies
@@ -134,7 +134,7 @@ after removing overlap with other selected objects, e.g. the muon and tau object
 </pre>
 Do this for as many MC samples as possible, to gain as many events as possible
 (also note that jets in Drell-Yan, W+jets and ttbar events typically have different jet flavor content).
-Then edit and run [`data/btag/getBTagEfficiencies.py`](../../data/btag/getBTagEfficiencies.py) to extract all histograms from analysis output,
+Then edit and run [`PicoProducer/data/btag/getBTagEfficiencies.py`](../blob/master/PicoProducer/data/btag/getBTagEfficiencies.py) to extract all histograms from analysis output,
 add them together for maximum statistics, and compute the efficiencies. (You should edit this script to read in your analysis output.)
 Examples of efficiency maps per jet flavor, and as a function of jet pT versus jet eta for the mutau analysis in 2017 are shown
 [here](https://ineuteli.web.cern.ch/ineuteli/btag/2017/?match=mutau).
@@ -149,15 +149,15 @@ Examples of efficiency maps per jet flavor, and as a function of jet pT versus j
 # Z pT reweighting
 The observed Z pT spectrum is harder than in the LO MadGraph simulation, such as `DYJetsToLL_*_TuneCP5_13TeV-madgraphMLM-pythia8` samples.
 Therefore LO Drell-Yan events have to be reweighted as a function of Z pT (and maybe other variables such as mass, jet multiplicity, and/or MET).
-The TauFW provides a measurement tool in [`Fitter/Zpt/`](../../../Fitter/Zpt/).
-The weights are stored in [`data/zpt/`](../../data/zpt/), and [`RecoilCorrectionTool.py`](RecoilCorrectionTool.py)
+The TauFW provides a measurement tool in [`Fitter/Zpt/`](../blob/master/Fitter/Zpt/).
+The weights are stored in [`PicoProducer/data/zpt/`](../blob/master/PicoProducer/data/zpt/), and [`RecoilCorrectionTool.py`](RecoilCorrectionTool.py)
 provides a tool to read them.
-Alternatively, you can use a [simple `C++` macro](../../data/zpt/zptweight.C) to run it on the fly in `TTree::Draw`.
+Alternatively, you can use a [simple `C++` macro](../blob/master/PicoProducer/data/zpt/zptweight.C) to run it on the fly in `TTree::Draw`.
 
 
 # Trigger object matching
 For matching trigger objects, please use the [`TrigObjMatcher.py`](TrigObjMatcher.py) tool.
-This tool uses the JSON files in [`../../data/trigger`](../../data/trigger),
+This tool uses the JSON files in [`PicoProducer/data/trigger`](../blob/master/PicoProducer/data/trigger),
 to get a list of all available trigger filter bits in nanoAOD,
 as well as the commonly used combination of trigger paths per year (at least by ditau analysis).
 Please use with caution, as some part may be incomplete and still need validation.
