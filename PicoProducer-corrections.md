@@ -11,8 +11,7 @@ The data for the corrections are saved in in [`PicoProducer/data/`](../blob/mast
 provides the pileup event weight based on the data and MC profiles in
 [`PicoProducer/data/pileup/`](../blob/master/PicoProducer/data/pileup).
 Please note that, as an alternative, the CMS also provide the official
-[`puWeightProducer.py`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/modules/common/puWeightProducer.py) module,
-which adds the weights to the nanoAOD.
+[`puWeightProducer.py`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/modules/common/puWeightProducer.py) module, which adds the weights to the nanoAOD.
 
 The data profile can be computed with the `pileupCalc.py` tool.
 The MC profile can be taken from the distribution of the `Pileup_nTrueInt` variable in nanoAOD, for each MC event:
@@ -91,7 +90,7 @@ Please use the official TauID tool. Installation instructions are given in the [
 
 # B tagging tools
 
-[`PicoProducer/python/corrections/BTagTool.py`](../blob/master/PicoProducer/python/corrections/BTagTool.py)
+[`BTagTool.py`](../blob/master/PicoProducer/python/corrections/BTagTool.py)
 provides two classes: `BTagWPs` for saving the working points (WPs) per year and type of tagger,
 and `BTagWeightTool` to provide b tagging weights. These can be called during the initialization of your analysis module, e.g.:
 ```
@@ -163,7 +162,7 @@ Alternatively, you can use a [simple `C++` macro](../blob/master/PicoProducer/da
 
 # Trigger object matching
 For matching trigger objects, please use the
-[`PicoProducer/python/corrections/TrigObjMatcher.py`](../blob/master/PicoProducer/python/corrections/TrigObjMatcher.py) tool.
+[`TrigObjMatcher.py`](../blob/master/PicoProducer/python/corrections/TrigObjMatcher.py) tool.
 This tool uses the JSON files in [`PicoProducer/data/trigger`](../blob/master/PicoProducer/data/trigger),
 to get a list of all available trigger filter bits in nanoAOD,
 as well as the commonly used combination of trigger paths per year (at least by ditau analysis).
