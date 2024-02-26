@@ -111,14 +111,14 @@ hardProcess = (GenPart_statusFlags[i] & 128)>0     # bit 7: 2^7 = 1<<7 = 128
 isBoth      = (GenPart_statusFlags[i] & 129)==129  # both simultaneously: 2^0 + 2^7 = 129
 ```
 which has values `True` or `False`. Here, `128` is computed as a power of 2, `2**7`, or a bitwise left shift, `1<<7`.
-The help function `hasbit` in [`utils.py`](../blob/master/PicoProducer/python/analysis/utils.py) can be used:
+The help function `hasbit` in [`PicoProducer/python/analysis/utils.py`](../blob/master/PicoProducer/python/analysis/utils.py) can be used:
 ```
 isPrompt    = hasbit(GenPart_statusFlags[i],0)
 hardProcess = hasbit(GenPart_statusFlags[i],7)
 ```
 
 ## Trigger object matching
-For matching trigger objects, please see the [`../corrections/TrigObjMatcher.py`](../blob/master/PicoProducer/python/corrections#Trigger-object-matching) tool.
+For matching trigger objects, please see the [`PicoProducer/python/corrections/TrigObjMatcher.py`](../blob/master/PicoProducer/python/corrections#Trigger-object-matching) tool.
 
 
 # Custom tree format
@@ -164,7 +164,8 @@ More information on data types for defining the right numpy arrays and branches:
 | Double_t  | `'D'`    | `'d'`, `'float64'`, `float` | `'d'`    |  64-bit float            |
 
 To make your life easier, you can use separate "tree producer" classes.
-For example, [`TreeProducer`](../blob/master/PicoProducer/python/analysis/TreeProducer.py) can be subclassed as in [`TreeProducerMuTau.py`](../blob/master/PicoProducer/python/analysis/TreeProducerMuTau.py).
+For example, [`TreeProducer`](../blob/master/PicoProducer/python/analysis/TreeProducer.py) can be subclassed as in
+[`TreeProducerMuTau.py`](../blob/master/PicoProducer/python/analysis/TreeProducerMuTau.py).
 You then define branches with something like
 ```
 from TauFW.PicoProducer.analysis.TreeProducer import TreeProducer
@@ -212,7 +213,8 @@ class ModuleMuMu(Module):
     self.out.fill()
     return True
 ```
-A full example of usage is shown the executable [`PicoProducer/python/analysis/TestModule.py`](../blob/master/PicoProducer/python/analysis/TestModule.py).
+A full example of usage is shown in the executable
+[`PicoProducer/python/analysis/TestModule.py`](../blob/master/PicoProducer/python/analysis/TestModule.py).
 
 # Cutflow
 To keep track of the total number of processed events,
