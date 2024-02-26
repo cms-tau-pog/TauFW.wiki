@@ -1,7 +1,7 @@
 This section is intended to provide quick although simplified instructions to perform a full Tau ID SF measurement. 
 <br /> The main goal is to introduce newcomers faster to the different steps of the analysis and to the structure of TauFW itself.
 <br /> The tutorial scripts can also serve as a test to run everytime there are fundamental changes to the framework.
-<br /> At the moment, the full analysis che be run both on UL2018 and 2022postEE samples.
+<br /> At the moment, the full analysis can be run both on UL2018 and 2022postEE samples.
 <br />  N.B. For troubleshooting always refer to the more detailed sections `PicoProducer`, `Plotter`, `Fitter`.
 
 
