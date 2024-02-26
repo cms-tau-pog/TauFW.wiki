@@ -4,7 +4,7 @@ The modules under [`PicoProducer/python/analysis`](../blob/master/PicoProducer/p
 3. **apply corrections**, like energy scale, SFs, weights, etc;
 4. **save variables** in branches of a custom tree (ntuple).
 The analysis modules are run on nanoAOD with the [post-processors](https://github.com/cms-nanoAOD/nanoAOD-tools),
-for example with [`picojob.py`](PicoProducer/python/processors/skimjob.py).
+for example with [`picojob.py`](../blob/master/PicoProducer/python/processors/skimjob.py).
 The output is a custom analysis ntuple, we refer to as the _pico_ format.
 
 # Run
@@ -20,8 +20,9 @@ pico.py run -c mutau -y 2016
 For more detailed instructions how to run the analysis code with `pico.py`, see the [PicoProducer wiki page](PicoProducer).
 
 ## Hierarchy
-To run analysis modules with `pico.py`, the modules should always by in this directory (`python/analysis/`),
-but you can organize your modules in subdirectories, e.g.
+To run analysis modules with `pico.py`, the modules should always by in the
+[`PicoProducer/python/analysis/`](../blob/master/PicoProducer/python/analysis/)
+directory, but you can organize your modules in subdirectories, e.g.
 ```
 pico.py channel mutau MyAnalysis.ModuleMyMuTau
 pico.py channel mutau python/analysis/MyAnalysis/ModuleMyMuTau.py
@@ -39,7 +40,8 @@ To know how they are defined from miniAOD, you can dig in the CMSSW source code 
 ## Event loop modules
 To access information of nanoAOD using `python`, you can subclass [`Module`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/framework/eventloop.py)
 from the [`nanoAOD-tools`](https://github.com/cms-nanoAOD/nanoAOD-tools).
-A simple example of a subclass to analyze nanoAOD is given in [`ModuleMuTauSimple.py`](ModuleMuTauSimple.py).
+A simple example of a subclass to analyze nanoAOD is given in
+[`ModuleMuTauSimple.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTauSimple.py).
 The `Module` class has some pre-defined methods like `beginJob` and  `endJob` that are called by
 [`PostProcessor`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/framework/postprocessor.py),
 but the main routine is in `analyze`, for example:
