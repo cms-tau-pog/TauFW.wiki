@@ -1,4 +1,4 @@
-The modules under `TauFW/PicoProducer/python/analysis` are used to process nanoAOD for analysis. Analysis modules
+The modules under [`TauFW/PicoProducer/python/analysis`](../blob/master/PicoProducer/python/analysis/) are used to process nanoAOD for analysis. Analysis modules
 1. **pre-select** events, e.g. those passing some trigger and containing a muon-tau pair;
 2. **reconstruct** variables like invariant mass;
 3. **apply corrections**, like energy scale, SFs, weights, etc;
@@ -27,7 +27,7 @@ pico.py channel mutau MyAnalysis.ModuleMyMuTau
 pico.py channel mutau python/analysis/MyAnalysis/ModuleMyMuTau.py
 ```
 Furthermore, the module file should have the exact same name as the module class it contains,
-e.g. [`ModuleMuTau.py`](ModuleMuTau.py) contains `ModuleMuTau`.
+e.g. [`ModuleMuTau.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py) contains `ModuleMuTau`.
 
 
 # Accessing nanoAOD
@@ -109,7 +109,7 @@ hardProcess = (GenPart_statusFlags[i] & 128)>0     # bit 7: 2^7 = 1<<7 = 128
 isBoth      = (GenPart_statusFlags[i] & 129)==129  # both simultaneously: 2^0 + 2^7 = 129
 ```
 which has values `True` or `False`. Here, `128` is computed as a power of 2, `2**7`, or a bitwise left shift, `1<<7`.
-The help function `hasbit` in [`utils.py`](utils.py) can be used:
+The help function `hasbit` in [`utils.py`](../blob/master/PicoProducer/python/analysis/utils.py) can be used:
 ```
 isPrompt    = hasbit(GenPart_statusFlags[i],0)
 hardProcess = hasbit(GenPart_statusFlags[i],7)
@@ -120,7 +120,7 @@ For matching trigger objects, please see the [`../corrections/TrigObjMatcher.py`
 
 
 # Custom tree format
-A simple example to make your custom tree is given in [`ModuleMuTauSimple.py`](ModuleMuTauSimple.py). Reduced:
+A simple example to make your custom tree is given in [`ModuleMuTauSimple.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTauSimple.py). Reduced:
 ```
 import numpy as np
 class ModuleMuTauSimple(Module):
@@ -162,7 +162,7 @@ More information on data types for defining the right numpy arrays and branches:
 | Double_t  | `'D'`    | `'d'`, `'float64'`, `float` | `'d'`    |  64-bit float            |
 
 To make your life easier, you can use separate "tree producer" classes.
-For example, [`TreeProducer`](TreeProducer.py) can be subclassed as in [`TreeProducerMuTau.py`](TreeProducerMuTau.py).
+For example, [`TreeProducer`](../blob/master/PicoProducer/python/analysis/TreeProducer.py) can be subclassed as in [`TreeProducerMuTau.py`](../blob/master/PicoProducer/python/analysis/TreeProducerMuTau.py).
 You then define branches with something like
 ```
 from TauFW.PicoProducer.analysis.TreeProducer import TreeProducer
@@ -173,7 +173,7 @@ class TreeProducerMuTau(TreeProducer):
     self.addBranch('q_1', 'i') # integer
     self.addBranch('id_1','?') # boolean
 ```
-In the main analysis module [`ModuleMuTau.py`](ModuleMuTau.py), you basically do
+In the main analysis module [`ModuleMuTau.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py), you basically do
 ```
 from TauFW.PicoProducer.analysis.TreeProducerMuTau import TreeProducerMuTau
 class ModuleMuTau(Module):
