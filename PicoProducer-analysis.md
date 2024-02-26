@@ -1,10 +1,10 @@
-The modules under [`TauFW/PicoProducer/python/analysis`](../blob/master/PicoProducer/python/analysis/) are used to process nanoAOD for analysis. Analysis modules
+The modules under [`PicoProducer/python/analysis`](../blob/master/PicoProducer/python/analysis/) are used to process nanoAOD for analysis. Analysis modules
 1. **pre-select** events, e.g. those passing some trigger and containing a muon-tau pair;
 2. **reconstruct** variables like invariant mass;
 3. **apply corrections**, like energy scale, SFs, weights, etc;
 4. **save variables** in branches of a custom tree (ntuple).
 The analysis modules are run on nanoAOD with the [post-processors](https://github.com/cms-nanoAOD/nanoAOD-tools),
-for example with [`picojob.py`](../processors/skimjob.py).
+for example with [`picojob.py`](PicoProducer/python/processors/skimjob.py).
 The output is a custom analysis ntuple, we refer to as the _pico_ format.
 
 # Run
@@ -116,7 +116,7 @@ hardProcess = hasbit(GenPart_statusFlags[i],7)
 ```
 
 ## Trigger object matching
-For matching trigger objects, please see the [`../corrections/TrigObjMatcher.py`](../corrections#Trigger-object-matching) tool.
+For matching trigger objects, please see the [`../corrections/TrigObjMatcher.py`](../blob/master/PicoProducer/python/corrections#Trigger-object-matching) tool.
 
 
 # Custom tree format
@@ -210,15 +210,15 @@ class ModuleMuMu(Module):
     self.out.fill()
     return True
 ```
-A full example of usage is shown the executable [`testTreeProducer`](testTreeProducer).
+A full example of usage is shown the executable [`PicoProducer/python/analysis/TestModule.py`](../blob/master/PicoProducer/python/analysis/TestModule.py).
 
 # Cutflow
 To keep track of the total number of processed events,
 and efficiencies of each step in the pre-selection, one should use a cuflow.
 This is a simple histogram, binned per integer, that is filled each time a pre-selection is passed.
-Again, [`ModuleMuTauSimple.py`](ModuleMuTauSimple.py) provides a straightforward solution.
+Again, [`ModuleMuTauSimple.py`](../blob/master/PicoProducer/python/analysis/ModuleMuTauSimple.py) provides a straightforward solution.
 
-The [`TreeProducer`](TreeProducer.py) class already uses a special `Cutflow` class,
+The [`TreeProducer`](../blob/master/PicoProducer/python/analysis/TreeProducer.py) class already uses a special `Cutflow` class,
 that can be used as
 ```
 class ModuleMuTau(Module):
@@ -256,20 +256,20 @@ instead of using the total number of MC events.
 A set of full analysis modules for the basic study of events with a pair of tau decay candidates
 (like Z → 𝜏𝜏 events meant for TauPOG studies) are provided.
 They follow this hierarchy:
-* [`TreeProducer`](TreeProducer.py): general superclass for containing the output file, tree and cutflow
-  * [`TreeProducerTauPair`](TreeProducerTauPair.py) provides common branches in ditau analyses
-    * [`TreeProducerMuTau`](TreeProducerMuTau.py) for the mutau channel
-    * [`TreeProducerETau`](TreeProducerETau.py) for the etau channel
-    * [`TreeProducerTauTau`](TreeProducerTauTau.py) for the tautau channel
-    * [`TreeProducerMuMu`](TreeProducerMuMu.py) for the mumu channel
-    * [`TreeProducerEMu`](TreeProducerEMu.py) for the emu channel
+* [`TreeProducer`](../blob/master/PicoProducer/python/analysis/TreeProducer.py): general superclass for containing the output file, tree and cutflow
+  * [`TreeProducerTauPair`](../blob/master/PicoProducer/python/analysis/TreeProducerTauPair.py) provides common branches in ditau analyses
+    * [`TreeProducerMuTau`](../blob/master/PicoProducer/python/analysis/TreeProducerMuTau.py) for the mutau channel
+    * [`TreeProducerETau`](../blob/master/PicoProducer/python/analysis/TreeProducerETau.py) for the etau channel
+    * [`TreeProducerTauTau`](../blob/master/PicoProducer/python/analysis/TreeProducerTauTau.py) for the tautau channel
+    * [`TreeProducerMuMu`](../blob/master/PicoProducer/python/analysis/TreeProducerMuMu.py) for the mumu channel
+    * [`TreeProducerEMu`](../blob/master/PicoProducer/python/analysis/TreeProducerEMu.py) for the emu channel
 * [`Module`](https://github.com/cms-nanoAOD/nanoAOD-tools/blob/master/python/postprocessing/framework/eventloop.py): general superclass for nanoAOD processing
-  * [`ModuleTauPair`](ModuleTauPair.py) provides common routines like jet selection or ditau reconstruction (`mt`, `m_vis`, `dR_ll`, etc.)
-    * [`ModuleMuTau`](ModuleMuTau.py) for the mutau channel
-    * [`ModuleETau`](ModuleETau.py) for the etau channel
-    * [`ModuleTauTau`](ModuleTauTau.py) for the tautau channel
-    * [`ModuleMuMu`](ModuleMuMu.py) for the mumu channel
-    * [`ModuleEMu`](ModuleEMu.py) for the emu channel
+  * [`ModuleTauPair`](../blob/master/PicoProducer/python/analysis/ModuleTauPair.py) provides common routines like jet selection or ditau reconstruction (`mt`, `m_vis`, `dR_ll`, etc.)
+    * [`ModuleMuTau`](../blob/master/PicoProducer/python/analysis/ModuleMuTau.py) for the mutau channel
+    * [`ModuleETau`](../blob/master/PicoProducer/python/analysis/ModuleETau.py) for the etau channel
+    * [`ModuleTauTau`](../blob/master/PicoProducer/python/analysis/ModuleTauTau.py) for the tautau channel
+    * [`ModuleMuMu`](../blob/master/PicoProducer/python/analysis/ModuleMuMu.py) for the mumu channel
+    * [`ModuleEMu`](../blob/master/PicoProducer/python/analysis/ModuleEMu.py) for the emu channel
 
 (Note they are still under construction, and more will be added in the near future.)
 
@@ -281,15 +281,15 @@ They follow this hierarchy:
 
 # Other modules
 Several other modules are stored here:
-* [`GenDumper.py`](GenDumper.py): To dump some basic generator-level information (PDG ID, pt, status, status flags, ...) of a given sample.
-* [`GenFilterMuTau.py`](GenFilterMuTau.py): To study the generator mutau-filter, used for stitching.
-* [`GenMatcher.py`](GenMatcher.py): To study the gen-match algorithm for hadronic taus (`Tau_genPartFlav`).
-* [`PileUp.py`](PileUp.py): To compile histograms of pileup / number of primary vertices distributions in MC,
+* [`GenDumper.py`](../blob/master/PicoProducer/python/analysis/GenDumper.py): To dump some basic generator-level information (PDG ID, pt, status, status flags, ...) of a given sample.
+* [`GenFilterMuTau.py`](../blob/master/PicoProducer/python/analysis/GenFilterMuTau.py): To study the generator mutau-filter, used for stitching.
+* [`GenMatcher.py`](../blob/master/PicoProducer/python/analysis/GenMatcher.py): To study the gen-match algorithm for hadronic taus (`Tau_genPartFlav`).
+* [`PileUp.py`](../blob/master/PicoProducer/python/analysis/PileUp.py): To compile histograms of pileup / number of primary vertices distributions in MC,
 see [these instructions](https://github.com/cms-tau-pog/TauFW/tree/master/PicoProducer/python/corrections#pileup-reweighting).
-* [`StitchEffs.py`](StitchEffs.py): To create 1D & 2D histograms of LHE-level Njets (number of partons) & HT to compute stitching weights
+* [`StitchEffs.py`](../blob/master/PicoProducer/python/analysis/StitchEffs.py): To create 1D & 2D histograms of LHE-level Njets (number of partons) & HT to compute stitching weights
 for `DY*Jets*(HT)` & `W*Jets*(HT)` samples.
 
 
 # Corrections
-Correction tools are found in [`python/corrections/`](../corrections) and
-corresponding weights, scale factors and more in [`data/`](../../data).
+Correction tools are found in [`PicoProducer/python/corrections/`](../blob/master/PicoProducer/python/corrections) and
+corresponding weights, scale factors and more in [`PicoProducer/data/`](../blob/master/PicoProducer/data).
