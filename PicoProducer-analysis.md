@@ -145,7 +145,7 @@ class ModuleMuTauSimple(Module):
     self.outfile.Close()
 ```
 <p align="center">
-  <img src="../../../docs/file_pico_mutau_simple.png" alt="Pico file of ModuleMuTauSimple" width="700"/>
+  <img src="../blob/master/docs/file_pico_mutau_simple.png?raw=true" alt="Pico file of ModuleMuTauSimple" width="700"/>
 </p>
 
 More information on data types for defining the right numpy arrays and branches:
@@ -248,7 +248,7 @@ so it can be used in the denominator of the lumi-cross section normalization,
 instead of using the total number of MC events.
 
 <p align="center">
-  <img src="../../../docs/cutflow.png" alt="Cutflow (mutau)" width="600"/>
+  <img src="../blob/master/docs/cutflow.png?raw=true" alt="Cutflow (mutau)" width="600"/>
 </p>
 
 
@@ -274,7 +274,8 @@ They follow this hierarchy:
 (Note they are still under construction, and more will be added in the near future.)
 
 <p align="center">
-  <img src="../../../docs/tautau_decay_pie.png" alt="Pie chart of the decay channels of a tau lepton pair" width="240"/>
+  <img src="../blob/master/docs/tautau_decay_pie.png?raw=true" alt="Pie chart of the decay channels of a tau lepton pair" width="240"/>
+
 </p>
 
 
