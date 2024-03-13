@@ -75,13 +75,13 @@ CMSStyle.setCMSEra(2018)
 will set `59.8 fb^{#minus1}` in all plots.
 You can change the defaults with keyword arguments like
 ```
-CMSStyle.setCMSEra(2018,lumi=59.7,cme=13,extra="Preliminary")
+CMSStyle.setCMSEra(2018,lumi=59.7,cme=13,cms="CMS",extra="Preliminary")
 ```
 Or you can directly change the hardcoded default values for your own plotting script as follows:
 ```
 import TauFW.Plotter.plot.CMSStyle as CMSStyle
-CMSStyle.cmsText    = "CMS"
-CMSStyle. extraText = "Preliminary"
+CMSStyle.cmsText   = "CMS"
+CMSStyle.extraText = "Preliminary"
 CMSStyle.lumi_dict['UL2018'] = 59.8
 CMSStyle.lumi_dict['UL2018'] = 59.8
 CMSStyle.era_dict['UL2018'] = "2018"
