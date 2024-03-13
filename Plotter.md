@@ -67,21 +67,26 @@ test/testStack.py -v2
 
 ## CMS style
 [`CMSStyle.py`](../blob/master/Plotter/python/plot/CMSStyle.py) provides tools to make a plot have the CMS style.
-The luminosity and center-of-mass energy are automatically set for a given year,
+The integrated luminosity and center-of-mass energy are automatically set for a given year with hardcoded defaults.
+For example,
 ```
 CMSStyle.setCMSEra(2018)
 ```
-but can be manually set as
+will set `59.8 fb^{#minus1}` in all plots.
+You can change the defaults with keyword arguments like
 ```
 CMSStyle.setCMSEra(2018,lumi=59.7,cme=13,extra="Preliminary")
 ```
-To change the default values, you can directly edit the hardcoded dictionaries:
+Or you can directly change the hardcoded default values for your own plotting script as follows:
 ```
 import TauFW.Plotter.plot.CMSStyle as CMSStyle
+CMSStyle.cmsText    = "CMS"
+CMSStyle. extraText = "Preliminary"
+CMSStyle.lumi_dict['UL2018'] = 59.8
 CMSStyle.lumi_dict['UL2018'] = 59.8
 CMSStyle.era_dict['UL2018'] = "2018"
 ```
-
+Note that there is also the function `setera`, which is used to set the global luminosity for the normalization to cross section times integrated luminosity for all MC samples, and which calls `CMSStyle.setCMSEra` to set the default plotting labels. It is explained in more detail below.
 
 # Variable
 A [`Variable`](../blob/master/Plotter/python/plot/Variable.py) class is provided to contain variable name (e.g. `pt_1`),
