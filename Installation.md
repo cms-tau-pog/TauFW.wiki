@@ -8,6 +8,7 @@ First, setup a CMSSW release. For example,
 <td>
 
 ```bash
+source /cvmfs/cms.cern.ch/cmsset_default.sh
 export CMSSW=CMSSW_12_4_8
 export SCRAM_ARCH=slc7_amd64_gcc10
 cmsrel $CMSSW
@@ -18,6 +19,7 @@ cmsenv
 <td>
 
 ```bash
+source /cvmfs/cms.cern.ch/cmsset_default.sh
 export CMSSW=CMSSW_11_3_4
 export SCRAM_ARCH=slc7_amd64_gcc900
 cmsrel $CMSSW
