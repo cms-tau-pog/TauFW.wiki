@@ -30,7 +30,13 @@ cmsenv
 </tr>
 </table>
 
-On a Linux 8 node like `lxplus8`, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`.
+For CMSSW 12, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`, although HTCondor on lxplus does not offer EL8 nodes.
+
+If you want to use CMSSW 12 or older on a system with a newer OS (e.g. EL9), you must _first_ set a [Singularity container](https://cms-sw.github.io/singularity.html):
+```bash
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+cmssw-cc7 # container for CC7 OS (e.g. slc7_*_*)
+```
 
 Which CMSSW release should not really matter for post-processing of nanoAOD,
 but if you like to use `combine` in the same repository, it is better to use at least the
