@@ -67,12 +67,16 @@ cmsenv
 ```
 
 # PicoProducer
+
+## NanoAOD-tools
 If you want to process nanoAOD using `PicoProducer`, install [`NanoAODTools`](https://github.com/cms-nanoAOD/nanoAOD-tools):
 ```
 cd $CMSSW_BASE/src/
 git clone https://github.com/cms-nanoAOD/nanoAOD-tools.git PhysicsTools/NanoAODTools
 scram b -j4
 ```
+
+## Corrections
 If you want to use tau ID SFs, please install [`TauIDSFs` tool](https://github.com/cms-tau-pog/TauIDSFs):
 ```
 cd $CMSSW_BASE/src/
@@ -80,6 +84,12 @@ git clone https://github.com/cms-tau-pog/TauIDSFs TauPOG/TauIDSFs
 cmsenv
 scram b -j4
 ```
+If you want to use the scale factors from `correctionlib` JSON:
+```
+cd $CMSSW_BASE/src/TauFW/PicoProducer/
+git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
+```
+
 If you want to use the lepton SFs from the HTT group, please do
 ```
 cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/
