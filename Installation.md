@@ -113,7 +113,7 @@ git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git jsons
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have [your ssh keys](https://docs.gitlab.com/ee/user/ssh.html) added to the account. Alternatively, you can either use Kerberos:
 > ```shell
-> kinit <lxplus_user>@CERN.ch
+> kinit <lxplus_user>@CERN.CH
 > git clone https://<lxplus_user>:@gitlab.cern.ch:8443/<project>/<repo>.git <target>
 > ```
 > or, HTTPS if you have an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html):
