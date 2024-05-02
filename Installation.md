@@ -84,24 +84,48 @@ git clone https://github.com/cms-tau-pog/TauIDSFs TauPOG/TauIDSFs
 cmsenv
 scram b -j4
 ```
-If you want to use the scale factors from `correctionlib` JSON:
-```
-cd $CMSSW_BASE/src/TauFW/PicoProducer/
-git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
-```
 
 If you want to use the lepton SFs from the HTT group, please do
-```
+```bash
 cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/
 rm -rf HTT
 git clone https://github.com/CMS-HTT/LeptonEfficiencies HTT
 ```
 
+### [Under development 5/2024] correctionlib
+If you want to use the corrections from the central `correctionlib` JSON,
+please retrieve them from the central XPOG JSON repository:
+```bash
+# clone from GitLab
+cd $CMSSW_BASE/src/TauFW/PicoProducer/
+git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
+
+# OR copy them from CVMFS:
+cd $CMSSW_BASE/src/TauFW/PicoProducer/
+cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration/POG data/
+```
+The latest JSONs from the MuonPOG are available in a separate repository.
+Please use 
+```bash
+cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/MuonPOG/
+git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git jsons
+```
+> [!TIP]
+> If you want to clone from the CERN GitLab via ssh, make sure you have [your ssh keys](https://docs.gitlab.com/ee/user/ssh.html) added to the account. Alternatively, you can either use Kerberos:
+> ```shell
+> kinit <lxplus_user>@CERN.ch
+> git clone https://<lxplus_user>:@gitlab.cern.ch:8443/<project>/<repo>.git <target>
+> ```
+> or, HTTPS if you have an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html):
+> ```shell
+> git clone https://gitlab.cern.ch/<project>/<repo>.git <target>
+> ```
+
 # Combine
 If you want to use the `combine` tools in `Fitter`, install combine following the
 [latest instructions](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
 for example
-```
+```bash
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 cd HiggsAnalysis/CombinedLimit
@@ -110,7 +134,7 @@ git checkout v8.1.0 # for CMSSW_10_X
 git checkout v9.1.0 # for CMSSW_11_X
 ```
 and then [`CombineHarvester`](https://github.com/cms-analysis/CombineHarvester),
-```
+```bash
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
 scramv1 b clean; scramv1 b
