@@ -109,7 +109,7 @@ The latest JSONs from the MuonPOG are available in a separate repository.
 Please use 
 ```bash
 cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/MuonPOG/
-git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git jsons
+git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git json
 ```
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have [your ssh keys](https://docs.gitlab.com/ee/user/ssh.html) added to the account. Alternatively, you can either use Kerberos:
