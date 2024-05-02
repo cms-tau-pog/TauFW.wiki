@@ -112,7 +112,7 @@ cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/MuonPOG/
 git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git json
 ```
 > [!TIP]
-> If you want to clone from the CERN GitLab via ssh, make sure you have [your public SSH keys](https://docs.gitlab.com/ee/user/ssh.html) added to the account (i.e. typically from  `~/.ssh/id_{rsa,ed25519}.pub`). Alternatively, you can either use Kerberos:
+> If you want to clone from the CERN GitLab via ssh, make sure you have [your public SSH keys](https://docs.gitlab.com/ee/user/ssh.html) (typically `~/.ssh/id_{rsa,ed25519}.pub`) added to [your CERN GitLab account](https://gitlab.cern.ch/-/profile/keys). Alternatively, you can either use Kerberos:
 > ```shell
 > kinit <lxplus_user>@CERN.CH
 > git clone https://<lxplus_user>:@gitlab.cern.ch:8443/<project>/<repo>.git <target>
