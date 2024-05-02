@@ -34,7 +34,7 @@ cmsenv
 > Some notes on choice of CMSSW and operating system (OS):
 > * Which CMSSW release should not really matter for post-processing of nanoAOD,
 > but if you like to use `combine` in the same repository, it is better to use at least the
-> [recommended release for the latest Combine version](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-> environment-and-installation),
+> [recommended release for the latest Combine version](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
 > see below.
 > * For CMSSW 12, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`, although HTCondor on lxplus does not offer EL8 nodes.
 > * If you want to use CMSSW 12 or older with an CC7 (`slc7_*_*`) architecture on a system with a newer OS (e.g. EL9), you must _first_ set a [Singularity container](https://cms-sw.github.io/singularity.html) before you run the commands below. However, this will probably break your ability to submit jobs. 
