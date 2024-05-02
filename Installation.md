@@ -98,15 +98,15 @@ If you want to use the corrections from the central `correctionlib` JSON,
 please retrieve them from the central XPOG JSON repository:
 ```bash
 # clone from GitLab
-cd $CMSSW_BASE/src/TauFW/PicoProducer/
-git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
+cd $CMSSW_BASE/src/TauFW/PicoProducer/data
+git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data/jsonpog
 
 # OR copy them from CVMFS:
-cd $CMSSW_BASE/src/TauFW/PicoProducer/
-cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration/POG data/
+cd $CMSSW_BASE/src/TauFW/PicoProducer/data
+cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration data/jsonpog
 ```
 The latest JSONs from the MuonPOG are available in a separate repository.
-Please use 
+Please use
 ```bash
 cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/MuonPOG/
 git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git json
