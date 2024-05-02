@@ -95,21 +95,21 @@ git clone https://github.com/CMS-HTT/LeptonEfficiencies HTT
 
 ### [Under development 5/2024] correctionlib
 If you want to use the corrections from the central `correctionlib` JSON,
-please retrieve them from the central XPOG JSON repository:
+please retrieve them from the central XPOG JSON repository (about 300MB):
 ```bash
 # clone from GitLab
-cd $CMSSW_BASE/src/TauFW/PicoProducer/data
+cd $CMSSW_BASE/src/TauFW/PicoProducer
 git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data/jsonpog
 
 # OR copy them from CVMFS:
-cd $CMSSW_BASE/src/TauFW/PicoProducer/data
+cd $CMSSW_BASE/src/TauFW/PicoProducer
 cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration data/jsonpog
 ```
 The latest JSONs from the MuonPOG are available in a separate repository.
 Please use
 ```bash
-cd $CMSSW_BASE/src/TauFW/PicoProducer/data/lepton/MuonPOG/
-git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git json
+cd $CMSSW_BASE/src/TauFW/PicoProducer
+git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git data/lepton/MuonPOG/json
 ```
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have your public SSH keys (typically `~/.ssh/id_{rsa,ed25519}.pub`) added to [your CERN GitLab account](https://gitlab.cern.ch/-/profile/keys), see [these instructions](https://docs.gitlab.com/ee/user/ssh.html). Alternatively, you can either use Kerberos:
