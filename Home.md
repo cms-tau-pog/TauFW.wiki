@@ -31,6 +31,8 @@ Three main packages are
 
 # What are the TauFW's dependencies ?
 
+Generally CMSSW is assumed to setup the environment for ROOT etc.
+
 **PicoProducer**:
 * [`nanoAOD-tools`](https://github.com/cms-nanoAOD/nanoAOD-tools) is used by default for simple processing of nanoAOD. However, the TauFW tools should be able to run other nanoAOD processors like coffea.
 * [`TauIDSFs`](https://github.com/cms-tau-pog/TauIDSFs) for using corrections by the TauPOG.
