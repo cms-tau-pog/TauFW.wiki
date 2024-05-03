@@ -105,12 +105,6 @@ git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
 cd $CMSSW_BASE/src/TauFW/PicoProducer
 cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration data/jsonpog
 ```
-The latest JSONs from the MuonPOG are available in a separate repository.
-Please use
-```bash
-cd $CMSSW_BASE/src/TauFW/PicoProducer
-git clone ssh://git@gitlab.cern.ch:7999/cms-muonPOG/muonefficiencies.git data/lepton/MuonPOG/json
-```
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have your public SSH keys (typically `~/.ssh/id_{rsa,ed25519}.pub`) added to [your CERN GitLab account](https://gitlab.cern.ch/-/profile/keys), see [these instructions](https://docs.gitlab.com/ee/user/ssh.html). Alternatively, you can either use Kerberos:
 > ```shell
