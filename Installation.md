@@ -105,9 +105,12 @@ git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
 cd $CMSSW_BASE/src/TauFW/PicoProducer
 cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration data/jsonpog
 ```
-Please test that you have `correctionlib` installed correctly:
+Please test that you have `correctionlib` installed correctly by running the following shell command:
 ```bash
-python3 -c 'import correctionlib; print(correctionlib.__file__); from correctionlib import CorrectionSet'
+python3 -c '
+import correctionlib; print(correctionlib.__file__)
+from correctionlib import CorrectionSet;
+import correctionlib._core; print(correctionlib._core.__file__)'
 ```
 
 > [!TIP]
