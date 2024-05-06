@@ -105,6 +105,11 @@ git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data
 cd $CMSSW_BASE/src/TauFW/PicoProducer
 cp -rv /cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration data/jsonpog
 ```
+Please test that you have `correctionlib` installed correctly:
+```bash
+python3 -c 'import correctionlib; print(correctionlib.__file__); from correctionlib import CorrectionSet'
+```
+
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have your public SSH keys (typically `~/.ssh/id_{rsa,ed25519}.pub`) added to [your CERN GitLab account](https://gitlab.cern.ch/-/profile/keys), see [these instructions](https://docs.gitlab.com/ee/user/ssh.html). Alternatively, you can either use Kerberos:
 > ```shell
