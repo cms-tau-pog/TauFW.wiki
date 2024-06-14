@@ -20,9 +20,8 @@ git clone https://github.com/cms-tau-pog/TauFW TauFW
 
 # clone from GitLab the correction jsons from POGs (in correctionlib format)
 cd TauFW/PicoProducer
-cd $CMSSW_BASE/src/TauFW/PicoProducer
-
 git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data/jsonpog
+
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-nanoAOD/nanoAOD-tools.git PhysicsTools/NanoAODTools
 scram b -j4
