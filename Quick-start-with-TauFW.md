@@ -120,14 +120,14 @@ The plots will be available in the `plots/` folder.
 Step 0: create TES/LTF/JTF shape variations:
 
 ```
-pico.py submit/hadd -y 2018UL -c mutau -t _TESDown -s DY -E tes=0.97
-pico.py submit/hadd -y 2018UL -c mutau -t _TESUp   -s DY -E tes=1.03
+pico.py submit/hadd -y 2018UL -c mutau -t _TES0p970 -s DY TT -E tes=0.97
+pico.py submit/hadd -y 2018UL -c mutau -t _TES1p030 -s DY TT -E tes=1.03
 
-pico.py submit/hadd -y 2018UL -c mutau -t _LTFDown -s DY -E ltf=0.97
-pico.py submit/hadd -y 2018UL -c mutau -t _LTFUp   -s DY -E ltf=1.03
+pico.py submit/hadd -y 2018UL -c mutau -t _LTF0p970 -s DY TT -E ltf=0.97
+pico.py submit/hadd -y 2018UL -c mutau -t _LTF1p030 -s DY TT -E ltf=1.03
 
-pico.py submit/hadd -y 2018UL -c mutau -t _JTFDown -s DY -E jtf=0.90
-pico.py submit/hadd -y 2018UL -c mutau -t _JTFUp   -s DY -E jtf=1.10
+pico.py submit/hadd -y 2018UL -c mutau -t _JTF0p900 -s DY TT W*J -E jtf=0.90
+pico.py submit/hadd -y 2018UL -c mutau -t _JTF1p100 -s DY TT W*J -E jtf=1.10
 ```
 
 First step is creating the input for the datacard. In the `/Fitter/tutorial` do 
