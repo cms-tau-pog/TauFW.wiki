@@ -43,6 +43,17 @@ cmsenv
 </tr>
 </table>
 
+## New sessions
+Every time you start a new shell session, you need to do the usual `cmsenv`:
+```bash
+# run container (e.g. cmssw-cc7) if you need it
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+export SCRAM_ARCH=<architecture> # e.g. el9_amd64_gcc12 or slc7_amd64_gcc700
+cd <CMSSW path>/src
+cmsenv
+```
+
+## Notes
 > [!IMPORTANT]
 > Some notes on choice of CMSSW and operating system (OS):
 > * Which CMSSW release should not really matter for post-processing of nanoAOD itself,
@@ -50,60 +61,56 @@ cmsenv
 > [recommended release for the latest Combine version](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
 > see below.
 > * Python 2 is no longer supported for the latest TauFW. It is needed for `correctionlib` JSONs for SFs. This means you need CMSSW 12 or newer.
-> * CERN's lxplus system is phasing out SLC7/CentOS7 and EL8/AlmaLinux8 in favor of EL9/AlmaLinux9. It is strongly recommend to move to CMSSW 14 on lxplus9. If you still want to use the older CMSSW versions, you need a singularity (see below).
-> * For CMSSW 12, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`. Note however that HTCondor on CERN's lxplus does not offer EL8 nodes anymore, and you would need to submit on a CMSSW singularity (see below).
+> * CERN's lxplus system is phasing out SLC7/CentOS7 and EL8/AlmaLinux8 in favor of EL9/AlmaLinux9. It is strongly recommend to move to CMSSW 14 on lxplus9. If you still want to use the older CMSSW versions, you need a Singularity container (see below).
+> * For CMSSW 12, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`. Note however that HTCondor on CERN's lxplus does not offer EL8 nodes anymore, and you would need to submit in a CMSSW Singularity container (see below).
 
-Every time you start a new shell session, you need to do the usual `cmsenv`:
-```bash
-# run container (e.g. cmssw-cc7) if you need it
-source /cvmfs/cms.cern.ch/cmsset_default.sh
-export SCRAM_ARCH=<architecture>
-cd <CMSSW path>/src
-cmsenv
-```
-
-# Singularities
+## Singularities containers
 If you want to use CMSSW 12 or older with an SLC7/CentOS7 (`slc7_*_*`) architecture on a system with a newer OS (e.g. EL9/AlmaLinux9), you must _first_ set a [Singularity container](https://cms-sw.github.io/singularity.html) before you run the commands below.
 ```bash
 source /cvmfs/cms.cern.ch/cmsset_default.sh
 cmssw-cc7 # container for CC7 OS (e.g. slc7_*_*)
 ```
-Note however, that the standard CMSSW singularities will likely break your ability to submit jobs to the batch system with the TauFW.
+Note however, that the standard CMSSW containers will likely break your ability to submit jobs to the batch system with the TauFW.
 However, CMS's CAT group has [instructions here](https://gitlab.cern.ch/cms-cat/cmssw-lxplus/-/tree/master) to setup a CMSSW singularity that contains HTCondor for CERN's lxplus system.
-Please note that the TauFW has not been fully tested with CMSSW singularities, see [issue #66](https://github.com/cms-tau-pog/TauFW/issues/66).
+> [!WARNING]
+> The TauFW has not been fully validated with CMSSW Singularity containers,
+> see [Issue #66](https://github.com/cms-tau-pog/TauFW/issues/66).
 
 
 # TauFW
 To install `TauFW`:
-```
+```bash
 cd $CMSSW_BASE/src/
 git clone https://github.com/cms-tau-pog/TauFW TauFW
 scram b -j4
 ```
 With each new session, do
-```
-export SCRAM_ARCH=slc7_amd64_gcc700
-cd $CMSSW/src
+```bash
+export SCRAM_ARCH=<architecture> # e.g. el9_amd64_gcc12 or slc7_amd64_gcc700
+cd <CMSSW path>/src
 cmsenv
 ```
 
 # PicoProducer
 
 ## NanoAOD-tools
-If you want to process nanoAOD using `PicoProducer`, install [`NanoAODTools`](https://github.com/cms-nanoAOD/nanoAOD-tools):
-```
+> [!IMPORTANT]
+> Since CMSSW 14, `PhysicsTools/NanoAODTools` is automatically included, and you can skip this step.
+If you want to process nanoAOD using `PicoProducer` in CMSSW 13 or older,
+install [`NanoAODTools`](https://github.com/cms-nanoAOD/nanoAOD-tools):
+```bash
 cd $CMSSW_BASE/src/
 git clone https://github.com/cms-nanoAOD/nanoAOD-tools.git PhysicsTools/NanoAODTools
-scram b -j4
+scram b -j4 # compile
 ```
 
 ## Corrections
 If you want to use tau ID SFs, please install [`TauIDSFs` tool](https://github.com/cms-tau-pog/TauIDSFs):
-```
+```bash
 cd $CMSSW_BASE/src/
 git clone https://github.com/cms-tau-pog/TauIDSFs TauPOG/TauIDSFs
 cmsenv
-scram b -j4
+scram b -j4 # compile
 ```
 
 If you want to use the lepton SFs from the HTT group, please do
@@ -148,15 +155,15 @@ Note this is currently under development, and we are currently adding correction
 
 # Combine
 If you want to use the `combine` tools in `Fitter`, install combine following the
-[latest instructions](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
+[latest instructions](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/#installation-instructions),
 for example
 ```bash
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 cd HiggsAnalysis/CombinedLimit
 git fetch origin
-git checkout v8.1.0 # for CMSSW_10_X
 git checkout v9.1.0 # for CMSSW_11_X
+git checkout v10.0.1 # for CMSSW_14_X
 ```
 and then [`CombineHarvester`](https://github.com/cms-analysis/CombineHarvester),
 ```bash
@@ -164,6 +171,7 @@ cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
 scramv1 b clean; scramv1 b
 git checkout v2.0.0 # for CMSSW_11_X only
+git checkout v3.0.0-pre1 # for CMSSW_14_X
 ```
 
 # TauPOG corrections
