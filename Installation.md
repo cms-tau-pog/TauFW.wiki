@@ -139,8 +139,9 @@ import correctionlib; print(correctionlib.__file__)
 from correctionlib import CorrectionSet;
 import correctionlib._core; print(correctionlib._core.__file__)'
 ```
-Note this is currently under development, and we are currently adding correctionlib modules,
-[see this issue on GitLab](https://gitlab.cern.ch/cms-tau-pog/tau-pog-coordination/-/issues/33).
+> [!WARNING]
+> Note this is currently under development, and we are currently adding correctionlib modules,
+> [see this issue on GitLab](https://gitlab.cern.ch/cms-tau-pog/tau-pog-coordination/-/issues/33).
 
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have your public SSH keys (typically `~/.ssh/id_{rsa,ed25519}.pub`) added to [your CERN GitLab account](https://gitlab.cern.ch/-/profile/keys), see [these instructions](https://docs.gitlab.com/ee/user/ssh.html). Alternatively, you can either use Kerberos:
