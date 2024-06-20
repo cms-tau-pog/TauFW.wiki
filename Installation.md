@@ -2,9 +2,22 @@
 First, setup a CMSSW release. For example,
 <table>
 <tr>
-<td> nanoAODv10 (python3) </td> <td> Older versions (python2) </td>
+<td> :fire: CMSSW 14 (EL9/AlmaLinux9, python3) :fire: <a href="https://gitlab.cern.ch/groups/cms-tau-pog/-/epics/1#note_8111641">[NEW!]</a> </td>
+<td> CMSSW 12 (SLC7/CentOS7, python3) </td>
+<td> Older versions (python2) </td>
 </tr>
 <tr>
+<td>
+
+```bash
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+export CMSSW=CMSSW_14_1_0_pre4 # match Combine v10
+export SCRAM_ARCH=el9_amd64_gcc12
+cmsrel $CMSSW
+cd $CMSSW/src
+cmsenv
+```
+</td>
 <td>
 
 ```bash
@@ -36,13 +49,9 @@ cmsenv
 > but if you like to use `combine` in the same repository, it is better to use at least the
 > [recommended release for the latest Combine version](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/#setting-up-the-environment-and-installation),
 > see below.
-> * If you like to use `correctionlib` JSONs for SFs, `python3` is strictly needed. This means you need CMSSW 12 or newer.
-> * For CMSSW 12, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`, although HTCondor on lxplus does not offer EL8 nodes.
-> * If you want to use CMSSW 12 or older with an CC7 (`slc7_*_*`) architecture on a system with a newer OS (e.g. EL9), you must _first_ set a [Singularity container](https://cms-sw.github.io/singularity.html) before you run the commands below. However, this will probably break your ability to submit jobs. 
-> ```bash
-> source /cvmfs/cms.cern.ch/cmsset_default.sh
-> cmssw-cc7 # container for CC7 OS (e.g. slc7_*_*)
-> ```
+> * Python 2 is no longer supported for the latest TauFW. It is needed for `correctionlib` JSONs for SFs. This means you need CMSSW 12 or newer.
+> * CERN's lxplus system is phasing out SLC7/CentOS7 and EL8/AlmaLinux8 in favor of EL9/AlmaLinux9. It is strongly recommend to move to CMSSW 14 on lxplus9. If you still want to use the older CMSSW versions, you need a singularity (see below).
+> * For CMSSW 12, you can use the `el8_amd64_gcc10` architecture instead of `slc7_*`. Note however that HTCondor on CERN's lxplus does not offer EL8 nodes anymore, and you would need to submit on a CMSSW singularity (see below).
 
 Every time you start a new shell session, you need to do the usual `cmsenv`:
 ```bash
@@ -52,6 +61,16 @@ export SCRAM_ARCH=<architecture>
 cd <CMSSW path>/src
 cmsenv
 ```
+
+# Singularities
+If you want to use CMSSW 12 or older with an SLC7/CentOS7 (`slc7_*_*`) architecture on a system with a newer OS (e.g. EL9/AlmaLinux9), you must _first_ set a [Singularity container](https://cms-sw.github.io/singularity.html) before you run the commands below.
+```bash
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+cmssw-cc7 # container for CC7 OS (e.g. slc7_*_*)
+```
+Note however, that the standard CMSSW singularities will likely break your ability to submit jobs to the batch system with the TauFW.
+However, CMS's CAT group has [instructions here](https://gitlab.cern.ch/cms-cat/cmssw-lxplus/-/tree/master) to setup a CMSSW singularity that contains HTCondor for CERN's lxplus system.
+Please note that the TauFW has not been fully tested with CMSSW singularities, see [issue #66](https://github.com/cms-tau-pog/TauFW/issues/66).
 
 
 # TauFW
@@ -113,6 +132,8 @@ import correctionlib; print(correctionlib.__file__)
 from correctionlib import CorrectionSet;
 import correctionlib._core; print(correctionlib._core.__file__)'
 ```
+Note this is currently under development, and we are currently adding correctionlib modules,
+[see this issue on GitLab](https://gitlab.cern.ch/cms-tau-pog/tau-pog-coordination/-/issues/33).
 
 > [!TIP]
 > If you want to clone from the CERN GitLab via ssh, make sure you have your public SSH keys (typically `~/.ssh/id_{rsa,ed25519}.pub`) added to [your CERN GitLab account](https://gitlab.cern.ch/-/profile/keys), see [these instructions](https://docs.gitlab.com/ee/user/ssh.html). Alternatively, you can either use Kerberos:
