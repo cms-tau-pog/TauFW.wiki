@@ -8,7 +8,16 @@ This section is intended to provide quick although simplified instructions to pe
 # Installation
 This tutorial assumes you are logged into lxplus7, but works fine also if you are using other machines running CentOS7. 
 
-First setup CMS release, then install TauFW, NanoAODTools and Combine
+First setup CMS release, then install TauFW, NanoAODTools and Combine: 
+
+<table>
+<tr>
+<td> :fire: CMSSW 14 (EL9/AlmaLinux9, python3) :fire: <a href="https://gitlab.cern.ch/groups/cms-tau-pog/-/epics/1#note_8111641">[NEW!]</a> </td>
+<td> CMSSW 12 (SLC7/CentOS7, python3) </td>
+<td> Older versions (python2) </td>
+</tr>
+<tr>
+<td>
 
 ```bash
 export CMSSW=CMSSW_12_4_8
@@ -34,6 +43,40 @@ git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
 cd $CMSSW_BASE/src
 scramv1 b clean; scramv1 b
 ```
+
+</td>
+<td>
+
+```bash
+export CMSSW=CMSSW_12_4_8
+export SCRAM_ARCH=slc7_amd64_gcc10
+cmsrel $CMSSW
+cd $CMSSW/src
+cmsenv
+git clone https://github.com/cms-tau-pog/TauFW TauFW
+
+# clone from GitLab the correction jsons from POGs (in correctionlib format)
+cd TauFW/PicoProducer
+git clone ssh://git@gitlab.cern.ch:7999/cms-nanoAOD/jsonpog-integration.git data/jsonpog
+
+cd $CMSSW_BASE/src
+git clone https://github.com/cms-nanoAOD/nanoAOD-tools.git PhysicsTools/NanoAODTools
+scram b -j4
+git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
+cd HiggsAnalysis/CombinedLimit
+git fetch origin
+git checkout v9.1.0
+cd $CMSSW_BASE/src
+git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
+cd $CMSSW_BASE/src
+scramv1 b clean; scramv1 b
+```
+</td>
+<td>
+
+</table>
+
+
 
 With each new session, remember to do
 
