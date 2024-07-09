@@ -14,7 +14,6 @@ First setup CMS release, then install TauFW, NanoAODTools and Combine:
 <tr>
 <td> :fire: CMSSW 14 (EL9/AlmaLinux9, python3) :fire: <a href="https://gitlab.cern.ch/groups/cms-tau-pog/-/epics/1#note_8111641">[NEW!]</a> </td>
 <td> CMSSW 12 (SLC7/CentOS7, python3) </td>
-<td> Older versions (python2) </td>
 </tr>
 <tr>
 <td>
@@ -71,8 +70,6 @@ git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
 cd $CMSSW_BASE/src
 scramv1 b clean; scramv1 b
 ```
-</td>
-<td>
 
 </table>
 
