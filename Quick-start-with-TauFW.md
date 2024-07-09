@@ -19,8 +19,9 @@ First setup CMS release, then install TauFW, NanoAODTools and Combine:
 <td>
 
 ```bash
-export CMSSW=CMSSW_12_4_8
-export SCRAM_ARCH=slc7_amd64_gcc10
+
+export CMSSW=CMSSW_14_1_0_pre4 # match Combine v10
+export SCRAM_ARCH=el9_amd64_gcc12
 cmsrel $CMSSW
 cd $CMSSW/src
 cmsenv
