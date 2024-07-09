@@ -6,7 +6,7 @@ This section is intended to provide quick although simplified instructions to pe
 
 
 # Installation
-This tutorial assumes you are logged into lxplus7, but works fine also if you are using other machines running CentOS7. 
+This tutorial works fine either on CentOS7 or AlmaLinux9, just make sure to follow the installation instructions suitable for you machine operating system.
 
 First setup CMS release, then install TauFW, NanoAODTools and Combine: 
 
