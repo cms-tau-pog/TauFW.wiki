@@ -37,9 +37,11 @@ scram b -j4
 git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 cd HiggsAnalysis/CombinedLimit
 git fetch origin
-git checkout v9.1.0
+git checkout v10.0.0
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
+git fetch origin
+git checkout v3.0.0-pre1
 cd $CMSSW_BASE/src
 scramv1 b clean; scramv1 b
 ```
