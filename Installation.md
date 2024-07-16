@@ -70,8 +70,8 @@ If you want to use CMSSW 12 or older with an SLC7/CentOS7 (`slc7_*_*`) architect
 source /cvmfs/cms.cern.ch/cmsset_default.sh
 cmssw-cc7 # container for CC7 OS (e.g. slc7_*_*)
 ```
-Note however, that the standard CMSSW containers will likely break your ability to submit jobs to the batch system with the TauFW.
-However, CMS's CAT group has [instructions here](https://gitlab.cern.ch/cms-cat/cmssw-lxplus/-/tree/master) to setup a CMSSW singularity that contains HTCondor for CERN's lxplus system.
+Note, however, that the standard CMSSW containers will likely break your ability to submit jobs to the batch system with the TauFW.
+CMS's CAT group has [instructions here](https://gitlab.cern.ch/cms-cat/cmssw-lxplus/-/tree/master) to setup a CMSSW singularity that contains HTCondor for CERN's lxplus system.
 > [!WARNING]
 > The TauFW has not been fully validated with CMSSW Singularity containers,
 > see [Issue #66](https://github.com/cms-tau-pog/TauFW/issues/66).
@@ -120,7 +120,7 @@ rm -rf HTT
 git clone https://github.com/CMS-HTT/LeptonEfficiencies HTT
 ```
 
-### [Under development 5/2024] correctionlib
+### correctionlib
 If you want to use the corrections from the central `correctionlib` JSON,
 please retrieve them from the central XPOG JSON repository (about 300MB):
 ```bash
@@ -140,7 +140,7 @@ from correctionlib import CorrectionSet;
 import correctionlib._core; print(correctionlib._core.__file__)'
 ```
 > [!WARNING]
-> Note this is currently under development, and we are currently adding correctionlib modules,
+> Note this is currently under development, and we are adding new correctionlib modules one by one,
 > [see this issue on GitLab](https://gitlab.cern.ch/cms-tau-pog/tau-pog-coordination/-/issues/33).
 
 > [!TIP]
