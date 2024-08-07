@@ -163,7 +163,7 @@ cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 cd HiggsAnalysis/CombinedLimit
 git fetch origin
-git checkout v9.1.0 # for CMSSW_11_X
+#git checkout v9.1.0 # for CMSSW_11_X
 git checkout v10.0.1 # for CMSSW_14_X
 ```
 and then [`CombineHarvester`](https://github.com/cms-analysis/CombineHarvester),
@@ -171,8 +171,8 @@ and then [`CombineHarvester`](https://github.com/cms-analysis/CombineHarvester),
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
 scramv1 b clean; scramv1 b
-git checkout v2.0.0 # for CMSSW_11_X only
-git checkout v3.0.0-pre1 # for CMSSW_14_X
+#git checkout v2.0.0 # for CMSSW_11_X only
+git checkout v3.0.0 # for CMSSW_14_X
 ```
 
 # TauPOG corrections
