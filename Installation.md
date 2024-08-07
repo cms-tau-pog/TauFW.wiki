@@ -164,13 +164,13 @@ git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsA
 cd HiggsAnalysis/CombinedLimit
 git fetch origin
 #git checkout v9.1.0 # for CMSSW_11_X
-git checkout v10.0.1 # for CMSSW_14_X
+git checkout v10.0.2 # for CMSSW_14_X
 ```
 and then [`CombineHarvester`](https://github.com/cms-analysis/CombineHarvester),
 ```bash
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
-scramv1 b clean; scramv1 b
+scramv1 b clean; scramv1 b # clean & compile
 #git checkout v2.0.0 # for CMSSW_11_X only
 git checkout v3.0.0 # for CMSSW_14_X
 ```
