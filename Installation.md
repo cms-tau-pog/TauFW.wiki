@@ -170,9 +170,14 @@ and then [`CombineHarvester`](https://github.com/cms-analysis/CombineHarvester),
 ```bash
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/CombineHarvester.git CombineHarvester
-scramv1 b clean; scramv1 b # clean & compile
+cd CombineHarvester
 #git checkout v2.0.0 # for CMSSW_11_X only
 git checkout v3.0.0 # for CMSSW_14_X
+```
+Clean & compile full CMSSW:
+```
+scramv1 b clean # clean previous built
+scramv1 b -j4   # speed up compilation with 4 cores
 ```
 
 # TauPOG corrections
