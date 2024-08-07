@@ -157,7 +157,7 @@ import correctionlib._core; print(correctionlib._core.__file__)'
 # Combine
 If you want to use the `combine` tools in `Fitter`, install combine following the
 [latest instructions](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/#installation-instructions),
-for example
+for example, at the time of writing:
 ```bash
 cd $CMSSW_BASE/src
 git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
